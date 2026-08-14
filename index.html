@@ -102,7 +102,7 @@ body{padding-bottom:88px}
 .bottomNav{
   position:fixed;bottom:0;left:0;right:0;height:68px;
   background:rgba(8,17,31,.97);backdrop-filter:blur(18px);
-  border-top:1px solid #23334d;display:grid;grid-template-columns:repeat(5,1fr);z-index:40;
+  border-top:1px solid #23334d;display:grid;grid-template-columns:repeat(6,1fr);z-index:40;
   padding-bottom:env(safe-area-inset-bottom);
 }
 .bottomNav button{
@@ -152,6 +152,38 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-sh
 .nextLoad{margin-top:7px;font-size:12px;color:#b6f7de;background:rgba(110,231,183,.08);border:1px solid rgba(110,231,183,.14);padding:7px 9px;border-radius:10px}
 .saveWorkoutBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .autoStartLabel{font-size:11px;color:#9fb0c8}
+
+
+/* V6 */
+.focusOverlay{position:fixed;inset:0;z-index:100;background:#07101c;display:none;overflow:auto;padding:18px 14px 110px}
+.focusOverlay.show{display:block}
+.focusTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.focusTitle{font-size:26px;font-weight:900}
+.focusExercise{background:#101c30;border:1px solid #2b3b59;border-radius:20px;padding:16px}
+.focusImage{width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:1px solid #263754;margin-bottom:12px}
+.focusPrescription{font-size:18px;font-weight:800;margin:6px 0 12px}
+.setTable{display:grid;gap:8px}
+.setRow{display:grid;grid-template-columns:42px 1fr 1fr 1fr 46px;gap:7px;align-items:center;background:#0b1629;border:1px solid #22324c;border-radius:13px;padding:8px}
+.setRow input{min-height:40px;padding:8px}
+.setRow .setNum{font-weight:900;text-align:center}
+.setDoneBtn{height:40px;padding:0;border-radius:10px;background:#18352f;color:#c9f8e8}
+.setDoneBtn.done{background:#2f8f75;color:#07101c}
+.focusActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.warmupBox,.plateBox,.cueBox,.intervalBox,.backupBox{background:#0b1628;border:1px solid var(--line);border-radius:15px;padding:12px;margin-top:10px}
+.warmupRow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1d2d45}
+.warmupRow:last-child{border-bottom:0}
+.plateVisual{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.plate{padding:7px 9px;border-radius:9px;background:#22314d;font-size:12px;font-weight:900}
+.cueList{margin:8px 0 0;padding-left:18px;color:#d7e2ef}
+.cueList li{margin:6px 0}
+.intervalStage{font-size:32px;font-weight:900}
+.intervalMeta{color:#9fb0c8;margin-top:4px}
+.intervalButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.backupActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fileBtn{display:flex;align-items:center;justify-content:center;background:#22314d;color:#e5e7eb;border-radius:12px;padding:11px;font-weight:800}
+.focusBtn{background:#22314d;color:#fff}
+.formCueBtn{background:#162f3e;color:#d3f6ff}
+.sessionCard .focusStart{margin-top:8px;width:100%;background:#233a60;color:white}
 
 </style>
 
@@ -208,7 +240,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-sh
         <div class="sectionTitle">AM / PM Plan</div>
         <div class="small">운동 완료 시 다음 운동이 자동 강조됩니다.</div>
       </div>
-      <div class="row"><button class="secondary" id="prevDay">◀</button><button class="secondary" id="nextDay">▶</button></div>
+      <div class="row"><button class="focusBtn" onclick="openFocusMode(0)">운동 시작</button><button class="secondary" id="prevDay">◀</button><button class="secondary" id="nextDay">▶</button></div>
     </div>
     <div id="workout"></div>
   </div>
@@ -264,6 +296,27 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-sh
 <div class="card"><div class="sectionTitle">Running Volume</div><h3>주간 러닝 거리</h3><canvas id="runChart" width="800" height="260"></canvas></div>
 </section>
 
+
+<section id="interval" class="panel">
+  <div class="card">
+    <div class="sectionTitle">Running Interval</div>
+    <h2>인터벌 러닝</h2>
+    <div class="intervalBox">
+      <div id="intervalStage" class="intervalStage">READY</div>
+      <div id="intervalMeta" class="intervalMeta">반복수와 회복시간을 설정하세요.</div>
+      <div class="grid2" style="margin-top:12px">
+        <div><label>반복수</label><input id="intervalReps" type="number" value="5"></div>
+        <div><label>반복 거리 (m)</label><input id="intervalDistance" type="number" value="600"></div>
+        <div><label>목표 페이스</label><input id="intervalPace" type="text" value="5:00"></div>
+        <div><label>회복시간 (초)</label><input id="intervalRecovery" type="number" value="120"></div>
+      </div>
+      <div class="intervalButtons">
+        <button class="primary" onclick="startIntervalWorkout()">인터벌 시작</button>
+        <button class="secondary" onclick="finishIntervalRep()">반복 완료</button>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="readiness" class="panel">
 <div class="card">
 <div class="sectionTitle">Daily Readiness</div><h2>피로도 입력</h2>
@@ -292,6 +345,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-sh
 <div><label>주차 계산</label><select id="autoWeek"><option value="true">시작일 기준 자동</option><option value="false">수동 주차 사용</option></select></div>
 </div>
 <button class="primary" id="saveSettings" style="margin-top:12px">설정 저장</button>
+</div>
+
+<div class="card backupBox">
+  <div class="sectionTitle">Data Backup</div>
+  <h3>기록 백업 / 복원</h3>
+  <div class="backupActions">
+    <button class="primary" onclick="exportBackup()">JSON 백업</button>
+    <label class="fileBtn">JSON 복원<input id="importBackupFile" type="file" accept="application/json" style="display:none" onchange="importBackup(event)"></label>
+  </div>
+  <div class="noteMini">Safari 데이터가 삭제돼도 JSON 백업 파일로 기록을 복구할 수 있습니다.</div>
 </div>
 </section>
 </div>
@@ -372,6 +435,41 @@ function extractSuggestedLoad(text){
   let m = String(text).match(/(\d+(?:\.\d+)?)\s*kg/i);
   return m ? m[1] : "";
 }
+
+const formCues={
+ bench:["견갑을 뒤·아래로 고정","발을 바닥에 강하게 밀기","바는 가슴 아랫부분으로 내리고 수직보다 약간 뒤로 밀기"],
+ squat:["들이마시고 360° 브레이싱","무릎은 발끝 방향으로 이동","중족부 위에서 바가 수직으로 움직이게 유지"],
+ pull:["가슴을 들어 견갑을 먼저 끌어내리기","반동 최소화","팔보다 광배로 당긴다는 느낌"],
+ run:["상체는 약간 전경","발은 몸 중심 바로 아래 착지","Easy run은 호흡 여유를 우선"]
+};
+function imageForType(t){
+  return t==="bench"?"bench-illustration.png":t==="squat"?"squat-illustration.png":t==="run"?"run-illustration.png":t==="pull"?"pullup-illustration.png":"bench-illustration.png";
+}
+function warmupPlan(kind, working){
+  working=+working||0;
+  if(!working) return [];
+  const bar=20;
+  const steps=kind==="squat"?[.4,.55,.7,.82,.9]:[.45,.6,.72,.84,.92];
+  const reps=kind==="squat"?[5,5,3,2,1]:[8,5,3,2,1];
+  const arr=[[bar,10]];
+  steps.forEach((p,i)=>{
+    let w=Math.round((working*p)/2.5)*2.5;
+    if(w>bar && w<working) arr.push([w,reps[i]]);
+  });
+  return arr;
+}
+function platePlan(total, bar=20){
+  let side=(+total-bar)/2;if(side<=0)return [];
+  const plates=[25,20,15,10,5,2.5,1.25];
+  let out=[];
+  plates.forEach(p=>{while(side>=p-.001){out.push(p);side-=p;}});
+  return out;
+}
+function repsFromPrescription(text){
+  const m=String(text||"").match(/(\d+)\s*[×xX]\s*(\d+)/);
+  return m?+m[2]:1;
+}
+
 function exerciseTypeFromName(name){
   const n = name.toLowerCase();
   if(n.includes("bench")) return "bench";
@@ -553,6 +651,78 @@ function updateDone(){
  document.getElementById("doneBar").style.width=pct+"%";
  let c=document.getElementById("doneCircle"); if(c){ c.textContent=pct+"%"; c.style.borderColor=pct===100?"#34d399":pct>=50?"#60a5fa":"#fbbf24"; }
 }
+
+window.openFocusMode=function(idx=0){
+  const items=basePlan[viewDay].items;
+  if(!items.length){alert("오늘은 휴식일입니다.");return;}
+  renderFocusExercise(idx);
+  focusOverlay.classList.add("show");
+}
+window.closeFocusMode=function(){focusOverlay.classList.remove("show");renderToday();}
+window.renderFocusExercise=function(idx){
+  const items=basePlan[viewDay].items;
+  idx=Math.max(0,Math.min(items.length-1,idx));
+  const x=items[idx];
+  const p=prescription(x[0],x[1]);
+  const type=exerciseTypeFromName(x[0]);
+  const key=sessionKeyFor(viewDay);
+  let sess=sessionData(); if(!sess[key])sess[key]={};
+  const setCount=Math.max(1,parseSetCount(p));
+  if(!sess[key][idx]) sess[key][idx]={actualWeight:extractSuggestedLoad(p),doneSets:[],setRows:{}};
+  if(!sess[key][idx].setRows) sess[key][idx].setRows={};
+  const ex=sess[key][idx];
+  const repsDefault=repsFromPrescription(p);
+  for(let i=0;i<setCount;i++){
+    if(!ex.setRows[i]) ex.setRows[i]={kg:ex.actualWeight||extractSuggestedLoad(p)||"",reps:repsDefault,rpe:"",done:!!ex.doneSets[i]};
+  }
+  saveSessionData(sess);
+  const warm=(type==="bench"||type==="squat")?warmupPlan(type,ex.actualWeight||extractSuggestedLoad(p)):[];
+  const plates=(type==="bench"||type==="squat")?platePlan(ex.actualWeight||extractSuggestedLoad(p)):[];
+  const cues=formCues[type]||[];
+  let rows="";
+  for(let i=0;i<setCount;i++){
+    const r=ex.setRows[i];
+    rows+=`<div class="setRow">
+      <div class="setNum">${i+1}</div>
+      <input type="number" step="0.5" value="${r.kg}" placeholder="kg" onchange="updateFocusSet(${idx},${i},'kg',this.value)">
+      <input type="number" value="${r.reps}" placeholder="reps" onchange="updateFocusSet(${idx},${i},'reps',this.value)">
+      <input type="number" step="0.5" min="1" max="10" value="${r.rpe}" placeholder="RPE" onchange="updateFocusSet(${idx},${i},'rpe',this.value)">
+      <button class="setDoneBtn ${r.done?"done":""}" onclick="completeFocusSet(${idx},${i})">${r.done?"✓":"완료"}</button>
+    </div>`;
+  }
+  const warmHtml=warm.length?`<div class="warmupBox"><b>자동 워밍업</b>${warm.map(w=>`<div class="warmupRow"><span>${w[0]}kg</span><span>${w[1]}회</span></div>`).join("")}</div>`:"";
+  const plateHtml=plates.length?`<div class="plateBox"><b>플레이트 계산 · 한쪽</b><div class="plateVisual">${plates.map(p=>`<span class="plate">${p}kg</span>`).join("")}</div></div>`:"";
+  const cueHtml=cues.length?`<div class="cueBox"><b>폼 큐</b><ul class="cueList">${cues.map(c=>`<li>${c}</li>`).join("")}</ul></div>`:"";
+  focusDay.textContent=ko[viewDay]+" · "+x[0];
+  focusBody.innerHTML=`<div class="focusExercise">
+    <img src="${imageForType(type)}" class="focusImage">
+    <div class="exerciseName">${x[0]}</div>
+    <div class="focusPrescription">${p}</div>
+    <div class="metaRow"><span class="metaChip">${x[2]}</span><span class="metaChip restChip">휴식 ${Math.round(restSecondsFor(x[0])/60*10)/10}분</span></div>
+    <div class="setTable" style="margin-top:12px">${rows}</div>
+    ${warmHtml}${plateHtml}${cueHtml}
+    <div class="focusActions">
+      <button class="secondary" onclick="renderFocusExercise(${Math.max(0,idx-1)})">이전 운동</button>
+      <button class="primary" onclick="renderFocusExercise(${Math.min(items.length-1,idx+1)})">다음 운동</button>
+    </div>
+  </div>`;
+}
+window.updateFocusSet=function(idx,setIdx,field,value){
+  const key=sessionKeyFor(viewDay);let sess=sessionData();
+  if(!sess[key]||!sess[key][idx])return;
+  sess[key][idx].setRows[setIdx][field]=value;
+  if(field==="kg")sess[key][idx].actualWeight=value;
+  saveSessionData(sess);
+}
+window.completeFocusSet=function(idx,setIdx){
+  const key=sessionKeyFor(viewDay);let sess=sessionData();if(!sess[key]||!sess[key][idx])return;
+  let row=sess[key][idx].setRows[setIdx];row.done=!row.done;
+  sess[key][idx].doneSets[setIdx]=row.done;
+  saveSessionData(sess);
+  if(row.done) startRestTimer(restSecondsFor(basePlan[viewDay].items[idx][0]),basePlan[viewDay].items[idx][0]);
+  renderFocusExercise(idx);
+}
+
 window.updateActualWeight=function(key, idx, value){
   let sess=sessionData();
   if(!sess[key]) sess[key] = {};
@@ -675,6 +845,34 @@ document.getElementById("calc").onclick=()=>{
 function loadSettings(){bench.value=settings.bench;squat.value=settings.squat;tenk.value=settings.tenk;week.value=settings.week;startDate.value=settings.startDate||new Date().toISOString().slice(0,10);autoWeek.value=String(settings.autoWeek!==false)}
 document.getElementById("saveSettings").onclick=()=>{settings={bench:+bench.value,squat:+squat.value,tenk:+tenk.value,week:+week.value,startDate:startDate.value,autoWeek:autoWeek.value==="true"};localStorage.setItem("ha2_settings",JSON.stringify(settings));renderToday();alert("저장됨")}
 
+
+let intervalState={active:false,rep:0,reps:0,recovery:120,phase:"READY"};
+window.startIntervalWorkout=function(){
+  intervalState={active:true,rep:1,reps:+intervalReps.value||5,recovery:+intervalRecovery.value||120,phase:"WORK"};
+  intervalStage.textContent=`1 / ${intervalState.reps} WORK`;
+  intervalMeta.textContent=`${intervalDistance.value}m · 목표 ${intervalPace.value}/km`;
+}
+window.finishIntervalRep=function(){
+  if(!intervalState.active){startIntervalWorkout();return;}
+  if(intervalState.phase==="WORK"){
+    intervalState.phase="REST";
+    intervalStage.textContent=`${intervalState.rep} / ${intervalState.reps} RECOVERY`;
+    intervalMeta.textContent=`회복 ${intervalState.recovery}초`;
+    startRestTimer(intervalState.recovery,"인터벌 회복");
+    setTimeout(()=>{},1);
+  }else{
+    if(intervalState.rep>=intervalState.reps){
+      intervalStage.textContent="DONE";
+      intervalMeta.textContent="인터벌 완료";
+      intervalState.active=false;return;
+    }
+    intervalState.rep++;
+    intervalState.phase="WORK";
+    intervalStage.textContent=`${intervalState.rep} / ${intervalState.reps} WORK`;
+    intervalMeta.textContent=`${intervalDistance.value}m · 목표 ${intervalPace.value}/km`;
+  }
+}
+
 function lineChart(canvas,series){
  const c=canvas,ctx=c.getContext("2d"),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);ctx.strokeStyle="#31435f";ctx.lineWidth=1;
  for(let i=1;i<5;i++){let y=H*i/5;ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(W-15,y);ctx.stroke()}
@@ -698,6 +896,27 @@ window.quickLog=function(t){
   load.value="";sets.value="";reps.value="";rpe.value="";note.value="";
   setTimeout(()=>load.focus(),100);
 }
+
+window.exportBackup=function(){
+  const keys=["ha2_settings","ha2_ready","ha2_logs","ha2_checks","ha2_sessionData","ha2_progression"];
+  const data={version:6,exportedAt:new Date().toISOString(),storage:{}};
+  keys.forEach(k=>data.storage[k]=localStorage.getItem(k));
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="hybrid-athlete-backup.json";a.click();
+  URL.revokeObjectURL(url);
+}
+window.importBackup=function(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const data=JSON.parse(r.result);
+    Object.entries(data.storage||{}).forEach(([k,v])=>{if(v!==null)localStorage.setItem(k,v)});
+    alert("복원 완료. 앱을 새로고침합니다.");location.reload();
+  }catch(e){alert("백업 파일을 읽을 수 없습니다.");}};
+  r.readAsText(f);
+}
+
 loadSettings();renderToday();renderLogs();
 </script>
 <script>
@@ -705,6 +924,18 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
 </script>
+
+
+<div id="focusOverlay" class="focusOverlay">
+  <div class="focusTop">
+    <div>
+      <div class="small">WORKOUT MODE</div>
+      <div id="focusDay" class="focusTitle">집중 운동모드</div>
+    </div>
+    <button class="secondary" onclick="closeFocusMode()">닫기</button>
+  </div>
+  <div id="focusBody"></div>
+</div>
 
 <div id="timerDock" class="timerDock">
   <div class="row space">
@@ -723,7 +954,7 @@ if ("serviceWorker" in navigator) {
 <nav class="bottomNav">
   <button data-nav="today" class="active"><span class="ico">🏋️</span>오늘</button>
   <button data-nav="log"><span class="ico">✍️</span>기록</button>
-  <button data-nav="charts"><span class="ico">📈</span>그래프</button>
+  <button data-nav="charts"><span class="ico">📈</span>그래프</button><button data-nav="interval"><span class="ico">🏃</span>인터벌</button>
   <button data-nav="readiness"><span class="ico">⚡</span>피로도</button>
   <button data-nav="settings"><span class="ico">⚙️</span>설정</button>
 </nav>
