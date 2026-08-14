@@ -131,6 +131,28 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-sh
   .metricValue{font-size:21px}
 }
 
+
+.heroFlex{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:center}
+@media(max-width:760px){.heroFlex{grid-template-columns:1fr}}
+.heroIllustrationWrap{display:flex;justify-content:center;align-items:center}
+.heroIllustration{width:100%;max-width:280px;border-radius:18px;border:1px solid var(--line);box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.sessionSummary{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.summaryChip{padding:7px 10px;border-radius:999px;background:#15233a;color:#dbeafe;font-size:12px;font-weight:800}
+.setTrackWrap{margin-top:12px}
+.setHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.setCount{font-weight:800;font-size:13px;color:#c9d6e6}
+.setDots{display:flex;gap:7px;flex-wrap:wrap}
+.setDot{width:34px;height:34px;border-radius:999px;border:1px solid #385278;background:#13213a;color:#d8e5f3;font-weight:900}
+.setDot.done{background:#173a32;border-color:#2f8f75;color:#b9f6de}
+.weightEditor{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.weightInput{min-height:42px}
+.noteMini{font-size:12px;color:#94a3b8;margin-top:6px}
+.exerciseImageMini{width:54px;height:54px;border-radius:12px;object-fit:cover;border:1px solid #263754}
+.exerciseTopWrap{display:flex;gap:12px;align-items:flex-start}
+.nextLoad{margin-top:7px;font-size:12px;color:#b6f7de;background:rgba(110,231,183,.08);border:1px solid rgba(110,231,183,.14);padding:7px 9px;border-radius:10px}
+.saveWorkoutBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.autoStartLabel{font-size:11px;color:#9fb0c8}
+
 </style>
 
 
@@ -156,23 +178,29 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-sh
 
 
 <section id="today" class="panel active">
-  <div class="card heroCard">
-    <div class="todayHeader">
-      <div>
-        <div class="sectionTitle">Today's Training</div>
-        <div class="bigDay" id="dayTitle">오늘 운동</div>
-        <div class="statusline">
-          <span class="pill">Week <span id="wk">1</span></span>
-          <span id="readyPill" class="pill green">GREEN</span>
-        </div>
+  
+<div class="card heroCard">
+  <div class="heroFlex">
+    <div>
+      <div class="sectionTitle">Today's Training</div>
+      <div class="bigDay" id="dayTitle">오늘 운동</div>
+      <div class="statusline">
+        <span class="pill">Week <span id="wk">1</span></span>
+        <span id="readyPill" class="pill green">GREEN</span>
       </div>
-      <div>
-        <div class="small" style="text-align:center">완료율</div>
-        <div class="readinessScore" id="doneCircle">0%</div>
+      <div class="sessionSummary">
+        <span class="summaryChip" id="summaryAM">AM</span>
+        <span class="summaryChip" id="summaryPM">PM</span>
+        <span class="summaryChip" id="summaryRest">휴식 타이머 포함</span>
       </div>
+      <div class="progress" style="margin-top:14px"><span id="doneBar" style="width:0%"></span></div>
     </div>
-    <div class="progress" style="margin-top:14px"><span id="doneBar" style="width:0%"></span></div>
+    <div class="heroIllustrationWrap">
+      <img id="heroIllustration" class="heroIllustration" src="bench-illustration.png" alt="Workout illustration">
+    </div>
   </div>
+</div>
+
 
   <div class="card">
     <div class="row space">
@@ -192,6 +220,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-sh
       <button onclick="quickLog('Back Squat')">스쿼트</button>
       <button onclick="quickLog('Running')">러닝</button>
     </div>
+    <div class="saveWorkoutBar">
+      <button class="primary" onclick="saveSessionWorkout()">오늘 세션 저장</button>
+      <button class="secondary" onclick="clearTodaySession()">오늘 세션 초기화</button>
+    </div>
+    <div class="noteMini">세트 체크와 실제 중량 입력을 바탕으로 벤치/스쿼트 다음 권장 중량을 자동 계산합니다.</div>
   </div>
 
   <div class="twocol">
@@ -211,7 +244,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-sh
 
 <section id="log" class="panel">
 <div class="card">
-<div class="sectionTitle">Training Log</div><h2 style="margin-bottom:6px">운동 기록</h2>
+<div class="sectionTitle">Training Log</div><h2 style="margin-bottom:6px">운동 기록</h2><div class="noteMini">웨이트는 중량/세트/반복/RPE, 러닝은 거리 km와 평균 페이스(예: 5:30)를 입력.</div>
 <div class="grid2">
 <div><label>종목</label><select id="type"><option>Bench Press</option><option>Back Squat</option><option>Running</option><option>Other</option></select></div>
 <div><label>날짜</label><input id="date" type="date"></div>
@@ -315,6 +348,59 @@ function computedWeek(){
   return Math.max(1,Math.min(6,Math.floor(diff/7)+1));
 }
 function activeWeek(){ return computedWeek(); }
+const heroImageMap = {
+  Mon:"bench-illustration.png",
+  Tue:"pullup-illustration.png",
+  Wed:"squat-illustration.png",
+  Thu:"bench-illustration.png",
+  Fri:"run-illustration.png",
+  Sat:"squat-illustration.png",
+  Sun:"run-illustration.png"
+};
+function sessionData(){ return JSON.parse(localStorage.getItem("ha2_sessionData")||"{}"); }
+function saveSessionData(data){ localStorage.setItem("ha2_sessionData", JSON.stringify(data)); }
+function sessionKeyFor(day=viewDay){ return activeWeek()+"_"+day; }
+function parseSetCount(text){
+  if(!text) return 1;
+  let m = String(text).match(/(\d+)\s*[×xX]\s*(\d+)/);
+  if(m) return parseInt(m[1]);
+  if(/single/i.test(text)) return 1;
+  return 1;
+}
+function extractSuggestedLoad(text){
+  if(!text) return "";
+  let m = String(text).match(/(\d+(?:\.\d+)?)\s*kg/i);
+  return m ? m[1] : "";
+}
+function exerciseTypeFromName(name){
+  const n = name.toLowerCase();
+  if(n.includes("bench")) return "bench";
+  if(n.includes("squat")) return "squat";
+  if(n.includes("run") || n.includes("threshold") || n.includes("interval")) return "run";
+  if(n.includes("pull")) return "pull";
+  return "other";
+}
+function nextLoadRecommendation(kind){
+  const prog = JSON.parse(localStorage.getItem("ha2_progression")||"{}");
+  return prog[kind] || null;
+}
+function saveProgression(kind, currentLoad, rpe){
+  currentLoad = +currentLoad || 0;
+  rpe = +rpe || 0;
+  if(!currentLoad) return;
+  let next = currentLoad;
+  if(kind==="bench"){
+    if(rpe && rpe<=8) next = currentLoad + 2.5;
+    else if(rpe>=9.5) next = Math.max(0, currentLoad - 2.5);
+  } else if(kind==="squat"){
+    if(rpe && rpe<=8) next = currentLoad + 5;
+    else if(rpe>=9.5) next = Math.max(0, currentLoad - 5);
+  }
+  let prog = JSON.parse(localStorage.getItem("ha2_progression")||"{}");
+  prog[kind] = next;
+  localStorage.setItem("ha2_progression", JSON.stringify(prog));
+}
+
 
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>openPanel(b.dataset.tab));
 
@@ -376,15 +462,22 @@ function amText(d){
 }
 
 
+
 function renderToday(){
  const w=activeWeek();
  document.getElementById("wk").textContent=w;
  let pill=document.getElementById("readyPill");
  pill.textContent=readiness.status;
  pill.className="pill "+(readiness.status==="GREEN"?"green":readiness.status==="YELLOW"?"yellow":"red");
-
  document.getElementById("dayTitle").textContent=ko[viewDay]+" · Week "+w;
- let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=w+"_"+viewDay;
+ document.getElementById("heroIllustration").src = heroImageMap[viewDay] || "bench-illustration.png";
+ document.getElementById("summaryAM").textContent = "AM · " + amText(viewDay);
+ document.getElementById("summaryPM").textContent = "PM · " + (basePlan[viewDay].items.length ? basePlan[viewDay].items.length+"개 운동" : "휴식");
+ document.getElementById("summaryRest").textContent = "휴식 자동 타이머";
+
+ let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=sessionKeyFor(viewDay);
+ let sess=sessionData();
+ if(!sess[key]) sess[key] = {};
  let html=`<div class="sessionCard">
    <div class="sessionHead"><div><span class="sessionBadge amBadge">AM</span></div><div class="small">${amText(viewDay)}</div></div>
  </div>`;
@@ -396,22 +489,48 @@ function renderToday(){
    if(readiness.status==="YELLOW" && !/Top Single|Back-off/.test(x[0])) p+=" · 볼륨 20% 감량";
    if(readiness.status==="RED") p=/Bench|Squat/.test(x[0]) ? p+" · 10~15% 감량 권장" : "생략 또는 회복 세션";
 
-   const id=key+"_"+i, done=!!checks[id];
+   const exId=key+"_"+i;
+   const done=!!checks[exId];
    const rest=restSecondsFor(x[0]);
+   const setCount = Math.max(1, parseSetCount(p));
+   if(!sess[key][i]){
+      sess[key][i] = {actualWeight: extractSuggestedLoad(p), doneSets: []};
+   }
+   const exData = sess[key][i];
+   const suggested = extractSuggestedLoad(p);
+   const exType = exerciseTypeFromName(x[0]);
+   const rec = nextLoadRecommendation(exType);
    const cls="exerciseCard "+(done?"doneEx ":"")+(i===firstUndone?"activeEx":"");
-   html+=`<div class="${cls}" data-ex="${id}">
-     <div class="exerciseTop">
-       <input class="check" type="checkbox" data-id="${id}" ${done?"checked":""}>
+   const img = exType==="bench" ? "bench-illustration.png" : exType==="squat" ? "squat-illustration.png" : exType==="run" ? "run-illustration.png" : exType==="pull" ? "pullup-illustration.png" : "bench-illustration.png";
+
+   let dots = "";
+   for(let s=0;s<setCount;s++){
+      const isDone = !!exData.doneSets[s];
+      dots += `<button class="setDot ${isDone?"done":""}" onclick="toggleSet('${key}', ${i}, ${s}, ${rest}, '${x[0].replace(/'/g,"")}')">${s+1}</button>`;
+   }
+
+   html+=`<div class="${cls}" data-ex="${exId}">
+     <div class="exerciseTopWrap">
+       <img src="${img}" class="exerciseImageMini" alt="">
        <div style="flex:1">
          <div class="exerciseName">${x[0]}</div>
          <div class="prescription">${p}</div>
          <div class="metaRow">
            <span class="metaChip">${x[2]}</span>
-           <span class="metaChip restChip">휴식 ${Math.round(rest/60*10)/10}분</span>
+           <span class="metaChip restChip">권장 휴식 ${Math.round(rest/60*10)/10}분</span>
          </div>
-         <div class="actionRow">
-           <button class="timerBtn" onclick="startRestTimer(${rest}, '${x[0].replace(/'/g,"")}')">⏱ 휴식 시작</button>
-           <button class="completeBtn ${done?"done":""}" onclick="toggleExercise('${id}')">${done?"✓ 완료됨":"세트 완료"}</button>
+         ${rec && (exType==="bench" || exType==="squat") ? `<div class="nextLoad">다음 권장 중량: ${rec}kg</div>` : ``}
+         <div class="weightEditor">
+            <input class="weightInput" type="number" step="0.5" value="${exData.actualWeight||suggested||''}" placeholder="실제 중량 kg" oninput="updateActualWeight('${key}', ${i}, this.value)">
+            <button class="timerBtn" onclick="startRestTimer(${rest}, '${x[0].replace(/'/g,"")}')">⏱ 휴식</button>
+         </div>
+         <div class="noteMini">추천 중량을 바로 수정 가능. 세트 버튼을 누르면 자동으로 휴식 타이머가 시작됩니다.</div>
+         <div class="setTrackWrap">
+            <div class="setHeader">
+              <div class="setCount">${(exData.doneSets||[]).filter(Boolean).length}/${setCount} 세트 완료</div>
+              <label class="autoStartLabel"><input type="checkbox" checked disabled> 세트 완료 시 자동 타이머</label>
+            </div>
+            <div class="setDots">${dots}</div>
          </div>
        </div>
      </div>
@@ -422,40 +541,102 @@ function renderToday(){
    html+=`<div class="sessionCard"><div class="sessionHead"><span class="sessionBadge pmBadge">PM</span></div><div>완전 휴식</div></div>`;
  }
  document.getElementById("workout").innerHTML=html;
-
- document.querySelectorAll(".check").forEach(c=>c.onchange=()=>{
-   checks[c.dataset.id]=c.checked;
-   localStorage.setItem("ha2_checks",JSON.stringify(checks));
-   renderToday();
- });
- updateDone();updateAdvice();
-}
-window.toggleExercise=function(id){
-  let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}");
-  checks[id]=!checks[id];
-  localStorage.setItem("ha2_checks",JSON.stringify(checks));
-  renderToday();
+ saveSessionData(sess);
+ updateDone();
+ updateAdvice();
 }
 
 function updateDone(){
- let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=activeWeek()+"_"+viewDay, n=basePlan[viewDay].items.length;
+ let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=sessionKeyFor(viewDay), n=basePlan[viewDay].items.length;
  let done=0;for(let i=0;i<n;i++)if(checks[key+"_"+i])done++;
  let pct=n?Math.round(done/n*100):100;
- document.getElementById("doneCircle").textContent=pct+"%";
  document.getElementById("doneBar").style.width=pct+"%";
- document.getElementById("doneCircle").style.borderColor=pct===100?"#34d399":pct>=50?"#60a5fa":"#fbbf24";
+ let c=document.getElementById("doneCircle"); if(c){ c.textContent=pct+"%"; c.style.borderColor=pct===100?"#34d399":pct>=50?"#60a5fa":"#fbbf24"; }
+}
+window.updateActualWeight=function(key, idx, value){
+  let sess=sessionData();
+  if(!sess[key]) sess[key] = {};
+  if(!sess[key][idx]) sess[key][idx] = {actualWeight:value, doneSets:[]};
+  sess[key][idx].actualWeight = value;
+  saveSessionData(sess);
+}
+window.toggleSet=function(key, idx, setIdx, rest, label){
+  let sess=sessionData();
+  if(!sess[key]) sess[key] = {};
+  if(!sess[key][idx]) sess[key][idx] = {actualWeight:"", doneSets:[]};
+  sess[key][idx].doneSets[setIdx] = !sess[key][idx].doneSets[setIdx];
+  saveSessionData(sess);
+
+  // mark whole exercise done if all sets done
+  const items=basePlan[viewDay].items;
+  const pres = prescription(items[idx][0], items[idx][1]);
+  const setCount = Math.max(1, parseSetCount(pres));
+  let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}");
+  const allDone = [...Array(setCount).keys()].every(i=>!!sess[key][idx].doneSets[i]);
+  checks[key+"_"+idx] = allDone;
+  localStorage.setItem("ha2_checks", JSON.stringify(checks));
+
+  if(sess[key][idx].doneSets[setIdx]) startRestTimer(rest, label);
+  renderToday();
+}
+window.clearTodaySession=function(){
+  let sess=sessionData();
+  const key=sessionKeyFor(viewDay);
+  delete sess[key];
+  saveSessionData(sess);
+  let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}");
+  Object.keys(checks).filter(k=>k.startsWith(key+"_")).forEach(k=>delete checks[k]);
+  localStorage.setItem("ha2_checks", JSON.stringify(checks));
+  renderToday();
+}
+window.saveSessionWorkout=function(){
+  const key=sessionKeyFor(viewDay);
+  const sess=sessionData()[key];
+  if(!sess){ alert("저장할 세션 데이터가 없습니다."); return; }
+  // save main bench/squat entries into regular log for progression
+  const items=basePlan[viewDay].items;
+  const today = new Date().toISOString().slice(0,10);
+  let L=logs();
+  let savedCount=0;
+  Object.keys(sess).forEach(k=>{
+    const idx=+k;
+    const exName = items[idx][0];
+    const exType = exerciseTypeFromName(exName);
+    if(exType==="bench" || exType==="squat"){
+      const ex = sess[k];
+      const weight = +ex.actualWeight || +extractSuggestedLoad(prescription(exName, items[idx][1])) || 0;
+      const setsDone = (ex.doneSets||[]).filter(Boolean).length;
+      let reps = 0;
+      const m = String(prescription(exName, items[idx][1])).match(/\\d+\\s*[×xX]\\s*(\\d+)/);
+      if(m) reps = +m[1];
+      const rpeInput = prompt(exName + " 마지막 세트 RPE를 입력해줘 (예: 8)", "8");
+      const rpe = +rpeInput || 8;
+      L.unshift({type: exType==="bench"?"Bench Press":"Back Squat", date:today, load:weight, sets:setsDone, reps:reps, rpe:rpe, note:"session save"});
+      saveProgression(exType, weight, rpe);
+      savedCount++;
+    }
+  });
+  localStorage.setItem("ha2_logs", JSON.stringify(L.slice(0,300)));
+  renderLogs(); updateAdvice(); if(typeof drawCharts==="function") drawCharts();
+  alert(savedCount ? `세션 저장 완료 (${savedCount}개 주요 운동)` : "저장할 벤치/스쿼트 운동이 없습니다.");
 }
 document.getElementById("prevDay").onclick=()=>{viewDay=days[(days.indexOf(viewDay)+6)%7];renderToday()}
 document.getElementById("nextDay").onclick=()=>{viewDay=days[(days.indexOf(viewDay)+1)%7];renderToday()}
 
 function logs(){return JSON.parse(localStorage.getItem("ha2_logs")||"[]")}
 function updateAdvice(){
- const L=logs(),b=L.find(x=>x.type==="Bench Press"),s=L.find(x=>x.type==="Back Squat");
+ const L=logs(), b=L.find(x=>x.type==="Bench Press"), s=L.find(x=>x.type==="Back Squat");
  function adv(x,upper){
-   if(!x||!x.rpe)return "첫 기록 입력 후 자동 계산";
-   const r=+x.rpe;if(r<=8)return upper?"+2.5kg 검토":"+2.5~5kg 검토";if(r>=9.5)return upper?"-2.5~5kg 또는 1세트 감소":"-5~7.5kg 또는 볼륨 20% 감소";return "중량 유지";
+   if(!x||!x.rpe) return "첫 기록 입력 후 자동 계산";
+   const r=+x.rpe;
+   if(r<=8) return upper?"+2.5kg 검토":"+5kg 검토";
+   if(r>=9.5) return upper?"-2.5kg 또는 1세트 감소":"-5kg 또는 볼륨 20% 감소";
+   return "중량 유지";
  }
- document.getElementById("autoAdvice").innerHTML=`Bench: ${adv(b,true)}<br>Squat: ${adv(s,false)}`;
+ const prog = JSON.parse(localStorage.getItem("ha2_progression")||"{}");
+ document.getElementById("autoAdvice").innerHTML=
+   `Bench: ${adv(b,true)} ${prog.bench?`<br>다음 벤치 확정 후보: <b>${prog.bench}kg</b>`:""}<br>`+
+   `Squat: ${adv(s,false)} ${prog.squat?`<br>다음 스쿼트 확정 후보: <b>${prog.squat}kg</b>`:""}`;
 }
 document.getElementById("date").value=new Date().toISOString().slice(0,10);
 function paceToSeconds(v){
