@@ -1,18 +1,14 @@
-# Hybrid Athlete Coach V6
+# Hybrid Athlete Coach V7
 
-## 핵심 업데이트
-- 집중 운동모드
-- 세트별 kg / reps / RPE 기록
-- 세트 완료 즉시 자동 휴식 타이머
-- Bench/Squat 자동 워밍업 계산
-- 20kg 바 기준 플레이트 계산기
-- 운동별 폼 큐
-- Running interval 전용 화면
-- JSON 데이터 백업 / 복원
-- 기존 그림 및 오프라인 PWA 유지
+Fleek / Gymwork에서 참고한 UX 패턴:
+- 오늘 운동이 바로 보이는 대시보드
+- 이전 기록 노출
+- 빠른 세트 입력
+- 자동 휴식 타이머
+- 성장 지표 / 차트
+- 프로그램 루틴 탐색
+
+디자인은 복제하지 않고 Hybrid Athlete 목표에 맞게 별도로 재설계했습니다.
 
 ## GitHub 업데이트
-ZIP을 풀고 기존 `gym` 저장소 최상단에 전부 덮어쓰기 업로드 후 Commit.
-
-## 운동 중 추천 흐름
-오늘 → 운동 시작 → 세트별 입력 → 완료 버튼 → 자동 휴식 → 다음 운동 → 오늘 세션 저장
+ZIP 내부 모든 파일을 기존 gym 저장소 root에 덮어쓰기 후 Commit.
