@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Hybrid Athlete Coach V2</title>
+<style>
+:root{--bg:#08111f;--card:#111b2e;--line:#263653;--text:#f8fafc;--muted:#9fb0c7;--a:#6ee7b7;--b:#60a5fa;--y:#fbbf24;--r:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#07101c,#0d1728);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:980px;margin:auto;padding:18px 14px 90px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:7px;overflow:auto;padding:8px 0;background:rgba(8,17,31,.93);backdrop-filter:blur(12px)}
+.tab{border:1px solid var(--line);background:#131f34;color:#cbd5e1;padding:10px 12px;border-radius:13px;font-weight:800;white-space:nowrap}.tab.active{background:#e2e8f0;color:#0f172a}
+.panel{display:none}.panel.active{display:block}
+.card{background:rgba(17,27,46,.98);border:1px solid var(--line);border-radius:18px;padding:15px;margin:11px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.space{justify-content:space-between}
+.pill{display:inline-block;padding:6px 9px;border-radius:999px;background:#22314d;color:#dbeafe;font-size:12px;font-weight:800}
+.green{background:rgba(52,211,153,.16);color:#86efac}.yellow{background:rgba(251,191,36,.16);color:#fde68a}.red{background:rgba(251,113,133,.16);color:#fda4af}
+.exercise{border-top:1px solid var(--line);padding:12px 0}.exercise:first-child{border-top:0}
+.exrow{display:grid;grid-template-columns:28px 1fr;gap:9px}.check{width:22px;height:22px;margin-top:2px}
+.small{font-size:12px;color:var(--muted)}.metric{font-size:24px;font-weight:900}
+button{border:0;border-radius:12px;padding:11px 13px;font-weight:800}.primary{background:var(--a);color:#06291e}.secondary{background:#22314d;color:#e5e7eb}.danger{background:#3a1d2a;color:#fecdd3}
+input,select,textarea{width:100%;background:#091426;color:#f8fafc;border:1px solid var(--line);padding:11px;border-radius:12px;font-size:15px}
+label{display:block;font-size:12px;color:var(--muted);margin:9px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+canvas{width:100%;height:220px;background:#0a1425;border:1px solid var(--line);border-radius:14px}
+.notice{background:#0d1930;border-left:3px solid var(--b);padding:10px;border-radius:10px;color:#d8e2f0;font-size:13px}
+.progress{height:10px;background:#081221;border-radius:999px;overflow:hidden;border:1px solid var(--line)}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}
+@media(min-width:760px){.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hybrid Coach">
+
+</head>
+<body>
+<div class="app">
+<h1>Hybrid Athlete Coach V2</h1>
+<div class="sub">Strength · Power · Running · Readiness · Auto Progression</div>
+
+<div class="tabs">
+<button class="tab active" data-tab="today">오늘</button>
+<button class="tab" data-tab="log">기록</button>
+<button class="tab" data-tab="charts">그래프</button>
+<button class="tab" data-tab="readiness">피로도</button>
+<button class="tab" data-tab="settings">설정</button>
+</div>
+
+<section id="today" class="panel active">
+<div class="card">
+<div class="row space">
+<div><div class="small">현재 프로그램</div><div class="metric">Week <span id="wk">1</span></div></div>
+<div><div class="small">Readiness</div><span id="readyPill" class="pill green">GREEN</span></div>
+</div>
+<div class="progress" style="margin-top:12px"><span id="wkProg"></span></div>
+</div>
+
+<div class="card">
+<div class="row space">
+<h2 id="dayTitle" style="margin:0">오늘 운동</h2>
+<div class="row"><button class="secondary" id="prevDay">◀</button><button class="secondary" id="nextDay">▶</button></div>
+</div>
+<div id="workout"></div>
+</div>
+
+<div class="twocol">
+<div class="card"><h3>자동 증량 추천</h3><div id="autoAdvice" class="notice"></div></div>
+<div class="card"><h3>오늘 완료율</h3><div class="metric"><span id="donePct">0</span>%</div><div class="progress"><span id="doneBar" style="width:0%"></span></div></div>
+</div>
+</section>
+
+<section id="log" class="panel">
+<div class="card">
+<h2>운동 기록</h2>
+<div class="grid2">
+<div><label>종목</label><select id="type"><option>Bench Press</option><option>Back Squat</option><option>Running</option><option>Other</option></select></div>
+<div><label>날짜</label><input id="date" type="date"></div>
+<div><label>중량 kg / 거리 km</label><input id="load" type="number" step="0.1"></div>
+<div><label>세트</label><input id="sets" type="number"></div>
+<div><label>반복 / 페이스 초/km</label><input id="reps" type="number"></div>
+<div><label>RPE</label><input id="rpe" type="number" step="0.5" min="1" max="10"></div>
+</div>
+<label>메모</label><textarea id="note"></textarea>
+<div class="row" style="margin-top:10px"><button class="primary" id="save">저장</button><button class="danger" id="clear">전체 삭제</button></div>
+</div>
+<div class="card"><h3>최근 기록</h3><div id="logs"></div></div>
+</section>
+
+<section id="charts" class="panel">
+<div class="card"><h3>Estimated 1RM</h3><canvas id="e1rmChart" width="800" height="260"></canvas></div>
+<div class="card"><h3>주간 러닝 거리</h3><canvas id="runChart" width="800" height="260"></canvas></div>
+</section>
+
+<section id="readiness" class="panel">
+<div class="card">
+<h2>피로도 입력</h2>
+<div class="grid2">
+<div><label>수면시간</label><input id="sleep" type="number" step="0.5" value="7"></div>
+<div><label>수면 질 1-10</label><input id="sleepq" type="number" value="7"></div>
+<div><label>전신 피로 1-10</label><input id="fatigue" type="number" value="4"></div>
+<div><label>다리 피로 1-10</label><input id="legf" type="number" value="4"></div>
+<div><label>근육통 1-10</label><input id="sore" type="number" value="3"></div>
+<div><label>통증 0-10</label><input id="pain" type="number" value="0"></div>
+</div>
+<button class="primary" id="calc" style="margin-top:12px">오늘 프로그램에 반영</button>
+<div id="readyText" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section id="settings" class="panel">
+<div class="card">
+<h2>기준값</h2>
+<div class="grid2">
+<div><label>Bench 1RM</label><input id="bench" type="number" value="105"></div>
+<div><label>Squat 1RM</label><input id="squat" type="number" value="150"></div>
+<div><label>현재 10km (분)</label><input id="tenk" type="number" value="57"></div>
+<div><label>현재 주차</label><input id="week" type="number" min="1" max="6" value="1"></div>
+</div>
+<button class="primary" id="saveSettings" style="margin-top:12px">설정 저장</button>
+</div>
+</section>
+</div>
+
+<script>
+const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const ko={Sun:"일요일",Mon:"월요일",Tue:"화요일",Wed:"수요일",Thu:"목요일",Fri:"금요일",Sat:"토요일"};
+
+const basePlan={
+Mon:{am:"Quality Run",items:[
+["Threshold / Interval","Week별 지정 러닝","러닝 품질"],
+["Bench Top Single","RPE 7.5~8.5","고중량 적응"],
+["Bench Back-off","4×4 중심","최대근력"],
+["Pause Bench","3×5","바닥 힘"],
+["Overhead Press","3×6","어깨/삼두"],
+["Incline DB + Row","3×8~12","상체 볼륨"]
+]},
+Tue:{am:"Easy Run 4~5km",items:[
+["Weighted Pull-up","4×5~6","수직 당기기"],["T-Bar Row","4×6~8","등 두께"],["Chest Supported Row","3×8~10","안정성"],["Lat Pulldown","3×8~12","광배"],["Rear Delt","3×15~20","견갑/후면"],["Farmer Carry","3×30~40m","그립/코어"]
+]},
+Wed:{am:"러닝 없음",items:[
+["Box Jump","4×3","폭발력"],["Squat Top Single","RPE 7.5~8.5","고중량 적응"],["Squat Back-off","4×4 중심","최대근력"],["Pause Squat","3×4","바닥 힘"],["RDL","3×6~8","후면사슬"],["Leg Curl","3×10~12","햄스트링"],["Ab Wheel","3×8~12","코어"]
+]},
+Thu:{am:"Recovery Run 3~4km",items:[
+["Explosive Push-up","4×3~5","파워"],["Bench Volume","5×5 중심","볼륨"],["Close-Grip Bench","3×6","삼두"],["Incline DB Press","3×8~12","상흉근"],["Lateral Raise","3×15~20","측면삼각근"],["Triceps Extension","3×10~15","삼두"]
+]},
+Fri:{am:"Long Easy Run",items:[
+["Pull-up","4×6~10","등"],["Barbell Row","3×6~8","등 두께"],["Machine Row","3×8~12","단측"],["Lat Pulldown","3×10~12","광배"],["Face Pull","3×15~20","견갑"],["Suitcase Carry","3×30m/side","코어"]
+]},
+Sat:{am:"러닝 없음",items:[
+["Broad Jump","4×3","폭발력"],["Squat Volume","5×5 중심","볼륨/속도"],["Bulgarian Split Squat","3×8/leg","단측근력"],["Hip Thrust","3×8~10","둔근"],["Leg Curl","3×10~15","햄스트링"],["Calf Raise","3×12~15","종아리"]
+]},
+Sun:{am:"완전 휴식",items:[]}
+};
+
+const weekSpecs={
+1:{runMon:"3×5분 @ 5:35~5:50/km · 총 5~6km",runFri:"6km Easy",benchTop:"90kg ×1",benchBack:"80kg 4×4",benchVol:"75kg 5×5",squatTop:"127.5kg ×1",squatBack:"112.5kg 4×4",squatVol:"102.5kg 5×5"},
+2:{runMon:"3×6분 @ 5:30~5:45/km",runFri:"7km Easy",benchTop:"92.5kg ×1",benchBack:"82.5kg 4×4",benchVol:"77.5kg 5×5",squatTop:"130kg ×1",squatBack:"115kg 4×4",squatVol:"105kg 5×5"},
+3:{runMon:"600m×5 @ 5:00~5:15/km",runFri:"8km Easy",benchTop:"92.5~95kg ×1",benchBack:"82.5~85kg 4×4",benchVol:"77.5~80kg 5×5",squatTop:"132.5~135kg ×1",squatBack:"117.5kg 4×4",squatVol:"107.5kg 5×5"},
+4:{runMon:"2×10분 @ 5:25~5:40/km",runFri:"9km Easy",benchTop:"95kg ×1",benchBack:"85kg 4×4",benchVol:"80kg 5×5",squatTop:"135kg ×1",squatBack:"120kg 4×4",squatVol:"110kg 5×5"},
+5:{runMon:"800m×5 @ 약 5:00/km",runFri:"9~10km Easy",benchTop:"95~100kg ×1",benchBack:"85kg 3×3",benchVol:"77.5~80kg 4×5",squatTop:"137.5~142.5kg ×1",squatBack:"120~122.5kg 3×3",squatVol:"105~110kg 4×4"},
+6:{runMon:"4km Easy",runFri:"5km Benchmark 또는 Easy",benchTop:"85kg ×1",benchBack:"70kg 3×4",benchVol:"65~70kg 3×5",squatTop:"115~120kg ×1",squatBack:"95~100kg 3×4",squatVol:"90kg 3×5"}
+};
+
+let settings=JSON.parse(localStorage.getItem("ha2_settings")||'{"bench":105,"squat":150,"tenk":57,"week":1}');
+let readiness=JSON.parse(localStorage.getItem("ha2_ready")||'{"status":"GREEN","message":"계획대로 진행"}');
+let viewDay=days[new Date().getDay()];
+
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active"); if(b.dataset.tab==="charts") drawCharts();});
+
+function prescription(name,base){
+ const w=+settings.week,s=weekSpecs[w];
+ if(name==="Threshold / Interval") return s.runMon;
+ if(name==="Bench Top Single") return s.benchTop+" @ RPE 7.5~8.5";
+ if(name==="Bench Back-off") return s.benchBack;
+ if(name==="Bench Volume") return s.benchVol;
+ if(name==="Squat Top Single") return s.squatTop+" @ RPE 7.5~8.5";
+ if(name==="Squat Back-off") return s.squatBack;
+ if(name==="Squat Volume") return s.squatVol;
+ return base;
+}
+function amText(d){
+ const w=+settings.week,s=weekSpecs[w];
+ if(d==="Mon") return s.runMon;
+ if(d==="Fri") return s.runFri;
+ return basePlan[d].am;
+}
+
+function renderToday(){
+ document.getElementById("wk").textContent=settings.week;
+ document.getElementById("wkProg").style.width=(settings.week/6*100)+"%";
+ let pill=document.getElementById("readyPill"); pill.textContent=readiness.status; pill.className="pill "+(readiness.status==="GREEN"?"green":readiness.status==="YELLOW"?"yellow":"red");
+ document.getElementById("dayTitle").textContent=ko[viewDay]+" · Week "+settings.week;
+ let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=settings.week+"_"+viewDay;
+ let html=`<div class="exercise"><b>AM</b><div>${amText(viewDay)}</div></div>`;
+ const items=basePlan[viewDay].items;
+ items.forEach((x,i)=>{
+   let p=prescription(x[0],x[1]);
+   if(readiness.status==="YELLOW" && !/Top Single|Back-off/.test(x[0])) p+=" · 볼륨 20% 감량";
+   if(readiness.status==="RED") p=/Bench|Squat/.test(x[0]) ? p+" · 10~15% 감량 권장" : "생략 또는 회복 세션";
+   const id=key+"_"+i, checked=checks[id]?"checked":"";
+   html+=`<div class="exercise"><div class="exrow"><input class="check" type="checkbox" data-id="${id}" ${checked}><div><b>${x[0]}</b><div>${p}</div><div class="small">목적: ${x[2]}</div></div></div></div>`;
+ });
+ if(items.length===0) html+=`<div class="exercise"><b>PM</b><div>완전 휴식</div></div>`;
+ document.getElementById("workout").innerHTML=html;
+ document.querySelectorAll(".check").forEach(c=>c.onchange=()=>{checks[c.dataset.id]=c.checked;localStorage.setItem("ha2_checks",JSON.stringify(checks));updateDone();});
+ updateDone(); updateAdvice();
+}
+function updateDone(){
+ let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=settings.week+"_"+viewDay, n=basePlan[viewDay].items.length;
+ let done=0;for(let i=0;i<n;i++)if(checks[key+"_"+i])done++;
+ let pct=n?Math.round(done/n*100):100;document.getElementById("donePct").textContent=pct;document.getElementById("doneBar").style.width=pct+"%";
+}
+document.getElementById("prevDay").onclick=()=>{viewDay=days[(days.indexOf(viewDay)+6)%7];renderToday()}
+document.getElementById("nextDay").onclick=()=>{viewDay=days[(days.indexOf(viewDay)+1)%7];renderToday()}
+
+function logs(){return JSON.parse(localStorage.getItem("ha2_logs")||"[]")}
+function updateAdvice(){
+ const L=logs(),b=L.find(x=>x.type==="Bench Press"),s=L.find(x=>x.type==="Back Squat");
+ function adv(x,upper){
+   if(!x||!x.rpe)return "첫 기록 입력 후 자동 계산";
+   const r=+x.rpe;if(r<=8)return upper?"+2.5kg 검토":"+2.5~5kg 검토";if(r>=9.5)return upper?"-2.5~5kg 또는 1세트 감소":"-5~7.5kg 또는 볼륨 20% 감소";return "중량 유지";
+ }
+ document.getElementById("autoAdvice").innerHTML=`Bench: ${adv(b,true)}<br>Squat: ${adv(s,false)}`;
+}
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+document.getElementById("save").onclick=()=>{
+ let L=logs();L.unshift({type:type.value,date:date.value,load:+load.value||0,sets:+sets.value||0,reps:+reps.value||0,rpe:+rpe.value||0,note:note.value});
+ localStorage.setItem("ha2_logs",JSON.stringify(L.slice(0,300)));renderLogs();updateAdvice();
+};
+document.getElementById("clear").onclick=()=>{if(confirm("모든 운동 기록을 삭제할까요?")){localStorage.removeItem("ha2_logs");renderLogs();updateAdvice();drawCharts();}};
+function renderLogs(){
+ const L=logs(); if(!L.length){document.getElementById("logs").innerHTML='<div class="small">기록 없음</div>';return}
+ let h="<table><tr><th>날짜</th><th>종목</th><th>중량/거리</th><th>세트</th><th>반복</th><th>RPE</th><th>e1RM</th></tr>";
+ L.slice(0,30).forEach(x=>{let e=(x.type==="Bench Press"||x.type==="Back Squat")&&x.reps? (x.load*(1+x.reps/30)).toFixed(1):"";h+=`<tr><td>${x.date}</td><td>${x.type}</td><td>${x.load}</td><td>${x.sets||""}</td><td>${x.reps||""}</td><td>${x.rpe||""}</td><td>${e}</td></tr>`});h+="</table>";document.getElementById("logs").innerHTML=h;
+}
+document.getElementById("calc").onclick=()=>{
+ let sl=+sleep.value,sq=+sleepq.value,f=+fatigue.value,lf=+legf.value,so=+sore.value,p=+pain.value;
+ let st="GREEN",m="계획된 훈련 진행";
+ if(p>=5||f>=8||lf>=8||sl<4.5){st="RED";m="Hard run 취소. Heavy lower-body는 10~15% 감량 또는 회복 세션. 보조운동 대부분 생략."}
+ else if(p>=3||f>=5||lf>=5||so>=6||sl<6||sq<=5){st="YELLOW";m="메인리프트 우선 유지. 보조운동 20~30% 감량. Hard run은 Easy로 전환 가능."}
+ readiness={status:st,message:m};localStorage.setItem("ha2_ready",JSON.stringify(readiness));readyText.innerHTML=`<span class="pill ${st==="GREEN"?"green":st==="YELLOW"?"yellow":"red"}">${st}</span><p>${m}</p>`;renderToday();
+}
+function loadSettings(){bench.value=settings.bench;squat.value=settings.squat;tenk.value=settings.tenk;week.value=settings.week}
+document.getElementById("saveSettings").onclick=()=>{settings={bench:+bench.value,squat:+squat.value,tenk:+tenk.value,week:+week.value};localStorage.setItem("ha2_settings",JSON.stringify(settings));renderToday();alert("저장됨")}
+
+function lineChart(canvas,series){
+ const c=canvas,ctx=c.getContext("2d"),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);ctx.strokeStyle="#31435f";ctx.lineWidth=1;
+ for(let i=1;i<5;i++){let y=H*i/5;ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(W-15,y);ctx.stroke()}
+ if(!series.length){ctx.fillStyle="#94a3b8";ctx.font="16px sans-serif";ctx.fillText("기록이 없습니다",30,40);return}
+ let vals=series.map(x=>x.v),min=Math.min(...vals),max=Math.max(...vals); if(max===min){max+=1;min-=1}
+ ctx.strokeStyle="#6ee7b7";ctx.lineWidth=3;ctx.beginPath();
+ series.forEach((p,i)=>{let x=50+(W-75)*(series.length===1?0.5:i/(series.length-1)),y=H-30-(H-55)*(p.v-min)/(max-min); if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y); ctx.fillStyle="#dbeafe";ctx.font="12px sans-serif";ctx.fillText(p.label.slice(5),Math.max(4,x-20),H-8)});
+ ctx.stroke();ctx.fillStyle="#cbd5e1";ctx.font="12px sans-serif";ctx.fillText(max.toFixed(1),5,18);ctx.fillText(min.toFixed(1),5,H-30);
+}
+function drawCharts(){
+ const L=logs().slice().reverse();
+ let strength=L.filter(x=>(x.type==="Bench Press"||x.type==="Back Squat")&&x.reps&&x.load).map(x=>({label:x.date,v:x.load*(1+x.reps/30)}));
+ lineChart(document.getElementById("e1rmChart"),strength.slice(-20));
+ const weekly={};L.filter(x=>x.type==="Running").forEach(x=>{let d=new Date(x.date),m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));let k=m.toISOString().slice(0,10);weekly[k]=(weekly[k]||0)+(+x.load||0)});
+ lineChart(document.getElementById("runChart"),Object.entries(weekly).slice(-12).map(([label,v])=>({label,v})));
+}
+loadSettings();renderToday();renderLogs();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
