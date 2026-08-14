@@ -1,41 +1,28 @@
-# Hybrid Athlete Coach
+# Hybrid Athlete Coach V4
 
-GitHub Pages로 바로 배포할 수 있는 PWA 버전입니다.
+## UI/UX 개선
+- 하단 고정 내비게이션
+- 오늘 운동을 AM/PM 세션 카드로 재구성
+- 현재 수행할 운동 자동 강조
+- 운동 완료 시 다음 운동 강조
+- 한 손 조작용 큰 버튼
+- Quick Log 버튼
+- Readiness 시각화 개선
+- 모바일 입력창 크기 개선
+- 완료율 원형 표시
 
-## 기능
-- 6주 PPL + 러닝 하이브리드 프로그램
-- 오늘 운동 자동 표시
-- AM / PM 세션
-- 운동 완료 체크
-- Readiness GREEN / YELLOW / RED 조절
-- Bench / Squat RPE 기반 자동 증량 추천
-- e1RM 그래프
-- 주간 러닝 거리 그래프
-- localStorage 기록 저장
-- iPhone 홈 화면 추가 지원
-- 오프라인 캐시 지원
+## 휴식시간
+운동 종류별 자동 추천 휴식:
+- Top Single: 4분
+- 메인 Back-off / Bench / Squat: 3분
+- Pause / OHP / Weighted Pull-up / T-bar / RDL: 2분 30초
+- Jump / Explosive / Medicine Ball: 2분
+- Carry: 1분 30초
+- 일반 보조운동: 1분 15초
 
-## 가장 쉬운 GitHub Pages 배포 방법
+각 운동 카드에서 `휴식 시작` 버튼으로 타이머 실행.
+-30초 / +30초 조절 가능.
+타이머 종료 시 지원 기기에서 진동.
 
-1. GitHub에서 새 repository 생성
-2. 이 ZIP을 압축 해제
-3. 폴더 안의 모든 파일과 폴더를 repository 최상단에 업로드
-4. repository → Settings → Pages
-5. Build and deployment → Source를 `Deploy from a branch`
-6. Branch `main`, Folder `/ (root)` 선택
-7. Save
-
-배포 주소는 보통:
-`https://USERNAME.github.io/REPOSITORY/`
-
-## iPhone 설치
-
-1. GitHub Pages 주소를 Safari에서 연다.
-2. 공유 버튼을 누른다.
-3. `홈 화면에 추가`를 선택한다.
-4. Hybrid Coach 아이콘으로 실행한다.
-
-## 데이터
-
-기록은 해당 브라우저의 localStorage에 저장됩니다.
-브라우저 데이터를 삭제하면 기록이 사라질 수 있습니다.
+## GitHub 업데이트
+기존 gym 저장소 최상단 파일을 이 ZIP 파일들로 덮어쓰고 Commit 하면 됩니다.

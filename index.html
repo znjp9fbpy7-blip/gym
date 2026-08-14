@@ -28,10 +28,114 @@ canvas{width:100%;height:220px;background:#0a1425;border:1px solid var(--line);b
 .progress{height:10px;background:#081221;border-radius:999px;overflow:hidden;border:1px solid var(--line)}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
 table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}
 @media(min-width:760px){.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+
+.statusline{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:700px){.quick{grid-template-columns:repeat(4,1fr)}}
+.quick button{background:#17243b;color:#dce8f8;border:1px solid var(--line)}
+input[type=time]{font-variant-numeric:tabular-nums}
+
+:root{
+  --bg0:#07101c;--bg1:#0b1526;--card:#111c30;--card2:#16233a;--line:#263754;
+  --text:#f7f9fc;--muted:#9fb0c8;--green:#6ee7b7;--blue:#60a5fa;--yellow:#fbbf24;--red:#fb7185;
+}
+body{padding-bottom:88px}
+.app{padding-bottom:110px}
+.tabs{display:none!important}
+.card{box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.heroCard{
+  background:
+  radial-gradient(circle at top right,rgba(96,165,250,.18),transparent 35%),
+  radial-gradient(circle at bottom left,rgba(110,231,183,.13),transparent 40%),
+  var(--card);
+}
+.sectionTitle{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8fa4bf;margin-bottom:8px;font-weight:800}
+.todayHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bigDay{font-size:28px;font-weight:900;line-height:1.05}
+.subtle{color:var(--muted);font-size:12px}
+.sessionCard{
+  background:linear-gradient(180deg,#13213a,#111c30);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  margin-top:10px;
+}
+.sessionHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sessionBadge{font-size:11px;font-weight:900;padding:6px 9px;border-radius:999px}
+.amBadge{background:rgba(96,165,250,.14);color:#bfdbfe}
+.pmBadge{background:rgba(110,231,183,.14);color:#bbf7d0}
+.exerciseCard{
+  background:#0b1629;
+  border:1px solid #22324c;
+  border-radius:16px;
+  padding:13px;
+  margin:9px 0;
+  transition:.2s ease;
+}
+.exerciseCard.activeEx{
+  border-color:#6ee7b7;
+  box-shadow:0 0 0 1px rgba(110,231,183,.2),0 10px 30px rgba(0,0,0,.18);
+}
+.exerciseCard.doneEx{opacity:.56}
+.exerciseTop{display:flex;gap:10px;align-items:flex-start}
+.exerciseName{font-weight:900;font-size:16px}
+.prescription{font-size:14px;margin-top:3px}
+.metaRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.metaChip{font-size:11px;padding:5px 8px;border-radius:999px;background:#18263d;color:#bfd0e4}
+.restChip{background:rgba(251,191,36,.12);color:#fde68a}
+.actionRow{display:flex;gap:8px;margin-top:12px}
+.actionRow button{flex:1}
+.timerBtn{background:#24334e;color:#fff}
+.completeBtn{background:#18352f;color:#c7f9e5}
+.completeBtn.done{background:#29463f;color:#85f0c5}
+.timerDock{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:76px;width:min(94%,620px);z-index:30;
+  background:rgba(14,24,42,.96);backdrop-filter:blur(18px);
+  border:1px solid #334765;border-radius:18px;padding:11px 13px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);display:none;
+}
+.timerDock.show{display:block}
+.timerTime{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.timerActions{display:flex;gap:6px}
+.timerActions button{padding:9px 11px}
+.bottomNav{
+  position:fixed;bottom:0;left:0;right:0;height:68px;
+  background:rgba(8,17,31,.97);backdrop-filter:blur(18px);
+  border-top:1px solid #23334d;display:grid;grid-template-columns:repeat(5,1fr);z-index:40;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bottomNav button{
+  background:none;color:#8092aa;border-radius:0;padding:8px 4px;font-size:11px;font-weight:800;
+}
+.bottomNav button.active{color:#f8fafc}
+.bottomNav .ico{display:block;font-size:19px;margin-bottom:2px}
+.quickLogBar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.quickLogBar button{background:#17243b;color:#e4edf8;border:1px solid var(--line)}
+.readinessScore{
+  display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;
+  background:#0a1527;border:7px solid #34d399;font-size:20px;font-weight:900
+}
+.readinessGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.readinessMini{background:#0b1628;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}
+.readinessMini b{display:block;font-size:17px}
+.metricCard{background:#0b1628;border:1px solid var(--line);border-radius:15px;padding:12px}
+.metricValue{font-size:24px;font-weight:900}
+.chartCard canvas{height:240px}
+.logFormSticky{position:sticky;top:0;background:#111c30;z-index:4;padding-bottom:8px}
+input,select,textarea{min-height:46px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 2px rgba(96,165,250,.12)}
+@media(max-width:520px){
+  .grid2{grid-template-columns:1fr}
+  .bigDay{font-size:25px}
+  .metricValue{font-size:21px}
+}
+
 </style>
 
+
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hybrid Coach">
@@ -50,54 +154,86 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 5px;b
 <button class="tab" data-tab="settings">설정</button>
 </div>
 
+
 <section id="today" class="panel active">
-<div class="card">
-<div class="row space">
-<div><div class="small">현재 프로그램</div><div class="metric">Week <span id="wk">1</span></div></div>
-<div><div class="small">Readiness</div><span id="readyPill" class="pill green">GREEN</span></div>
-</div>
-<div class="progress" style="margin-top:12px"><span id="wkProg"></span></div>
-</div>
+  <div class="card heroCard">
+    <div class="todayHeader">
+      <div>
+        <div class="sectionTitle">Today's Training</div>
+        <div class="bigDay" id="dayTitle">오늘 운동</div>
+        <div class="statusline">
+          <span class="pill">Week <span id="wk">1</span></span>
+          <span id="readyPill" class="pill green">GREEN</span>
+        </div>
+      </div>
+      <div>
+        <div class="small" style="text-align:center">완료율</div>
+        <div class="readinessScore" id="doneCircle">0%</div>
+      </div>
+    </div>
+    <div class="progress" style="margin-top:14px"><span id="doneBar" style="width:0%"></span></div>
+  </div>
 
-<div class="card">
-<div class="row space">
-<h2 id="dayTitle" style="margin:0">오늘 운동</h2>
-<div class="row"><button class="secondary" id="prevDay">◀</button><button class="secondary" id="nextDay">▶</button></div>
-</div>
-<div id="workout"></div>
-</div>
+  <div class="card">
+    <div class="row space">
+      <div>
+        <div class="sectionTitle">AM / PM Plan</div>
+        <div class="small">운동 완료 시 다음 운동이 자동 강조됩니다.</div>
+      </div>
+      <div class="row"><button class="secondary" id="prevDay">◀</button><button class="secondary" id="nextDay">▶</button></div>
+    </div>
+    <div id="workout"></div>
+  </div>
 
-<div class="twocol">
-<div class="card"><h3>자동 증량 추천</h3><div id="autoAdvice" class="notice"></div></div>
-<div class="card"><h3>오늘 완료율</h3><div class="metric"><span id="donePct">0</span>%</div><div class="progress"><span id="doneBar" style="width:0%"></span></div></div>
-</div>
+  <div class="card">
+    <div class="sectionTitle">Quick Log</div>
+    <div class="quickLogBar">
+      <button onclick="quickLog('Bench Press')">벤치</button>
+      <button onclick="quickLog('Back Squat')">스쿼트</button>
+      <button onclick="quickLog('Running')">러닝</button>
+    </div>
+  </div>
+
+  <div class="twocol">
+    <div class="card">
+      <div class="sectionTitle">Auto Progression</div>
+      <div id="autoAdvice" class="notice"></div>
+    </div>
+    <div class="card">
+      <div class="sectionTitle">Current Targets</div>
+      <div class="metricCard"><div class="small">Bench</div><div class="metricValue">105 → 115kg</div></div>
+      <div class="metricCard" style="margin-top:8px"><div class="small">Squat</div><div class="metricValue">150 → 170kg</div></div>
+      <div class="metricCard" style="margin-top:8px"><div class="small">10K</div><div class="metricValue">57:00 → 50:00</div></div>
+    </div>
+  </div>
 </section>
+
 
 <section id="log" class="panel">
 <div class="card">
-<h2>운동 기록</h2>
+<div class="sectionTitle">Training Log</div><h2 style="margin-bottom:6px">운동 기록</h2>
 <div class="grid2">
 <div><label>종목</label><select id="type"><option>Bench Press</option><option>Back Squat</option><option>Running</option><option>Other</option></select></div>
 <div><label>날짜</label><input id="date" type="date"></div>
 <div><label>중량 kg / 거리 km</label><input id="load" type="number" step="0.1"></div>
 <div><label>세트</label><input id="sets" type="number"></div>
-<div><label>반복 / 페이스 초/km</label><input id="reps" type="number"></div>
+<div><label>반복수 / 러닝 평균 페이스</label><input id="reps" type="text" inputmode="decimal" placeholder="웨이트: 5 / 러닝: 5:30"></div>
 <div><label>RPE</label><input id="rpe" type="number" step="0.5" min="1" max="10"></div>
 </div>
 <label>메모</label><textarea id="note"></textarea>
 <div class="row" style="margin-top:10px"><button class="primary" id="save">저장</button><button class="danger" id="clear">전체 삭제</button></div>
 </div>
-<div class="card"><h3>최근 기록</h3><div id="logs"></div></div>
+<div class="card"><div class="sectionTitle">History</div><h3>최근 기록</h3><div id="logs"></div></div>
 </section>
 
 <section id="charts" class="panel">
-<div class="card"><h3>Estimated 1RM</h3><canvas id="e1rmChart" width="800" height="260"></canvas></div>
-<div class="card"><h3>주간 러닝 거리</h3><canvas id="runChart" width="800" height="260"></canvas></div>
+<div class="card"><div class="sectionTitle">Strength Trend</div><h3>Estimated 1RM</h3><canvas id="e1rmChart" width="800" height="260"></canvas></div>
+<div class="card"><div class="sectionTitle">Running Volume</div><h3>주간 러닝 거리</h3><canvas id="runChart" width="800" height="260"></canvas></div>
 </section>
 
 <section id="readiness" class="panel">
 <div class="card">
-<h2>피로도 입력</h2>
+<div class="sectionTitle">Daily Readiness</div><h2>피로도 입력</h2>
 <div class="grid2">
 <div><label>수면시간</label><input id="sleep" type="number" step="0.5" value="7"></div>
 <div><label>수면 질 1-10</label><input id="sleepq" type="number" value="7"></div>
@@ -113,12 +249,14 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 5px;b
 
 <section id="settings" class="panel">
 <div class="card">
-<h2>기준값</h2>
+<div class="sectionTitle">Program Settings</div><h2>기준값</h2>
 <div class="grid2">
 <div><label>Bench 1RM</label><input id="bench" type="number" value="105"></div>
 <div><label>Squat 1RM</label><input id="squat" type="number" value="150"></div>
 <div><label>현재 10km (분)</label><input id="tenk" type="number" value="57"></div>
-<div><label>현재 주차</label><input id="week" type="number" min="1" max="6" value="1"></div>
+<div><label>현재 주차 (수동모드)</label><input id="week" type="number" min="1" max="6" value="1"></div>
+<div><label>프로그램 시작일</label><input id="startDate" type="date"></div>
+<div><label>주차 계산</label><select id="autoWeek"><option value="true">시작일 기준 자동</option><option value="false">수동 주차 사용</option></select></div>
 </div>
 <button class="primary" id="saveSettings" style="margin-top:12px">설정 저장</button>
 </div>
@@ -165,14 +303,62 @@ const weekSpecs={
 6:{runMon:"4km Easy",runFri:"5km Benchmark 또는 Easy",benchTop:"85kg ×1",benchBack:"70kg 3×4",benchVol:"65~70kg 3×5",squatTop:"115~120kg ×1",squatBack:"95~100kg 3×4",squatVol:"90kg 3×5"}
 };
 
-let settings=JSON.parse(localStorage.getItem("ha2_settings")||'{"bench":105,"squat":150,"tenk":57,"week":1}');
+let settings=JSON.parse(localStorage.getItem("ha2_settings")||'{"bench":105,"squat":150,"tenk":57,"week":1,"startDate":"2026-08-14","autoWeek":true}');
 let readiness=JSON.parse(localStorage.getItem("ha2_ready")||'{"status":"GREEN","message":"계획대로 진행"}');
 let viewDay=days[new Date().getDay()];
+function computedWeek(){
+  if(!settings.autoWeek || !settings.startDate) return Math.max(1,Math.min(6,+settings.week||1));
+  const start=new Date(settings.startDate+"T00:00:00");
+  const now=new Date();
+  const diff=Math.floor((now-start)/(1000*60*60*24));
+  if(diff<0) return 1;
+  return Math.max(1,Math.min(6,Math.floor(diff/7)+1));
+}
+function activeWeek(){ return computedWeek(); }
 
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active"); if(b.dataset.tab==="charts") drawCharts();});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>openPanel(b.dataset.tab));
+
+function openPanel(name){
+  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===name));
+  document.querySelectorAll(".bottomNav button").forEach(x=>x.classList.toggle("active",x.dataset.nav===name));
+  if(name==="charts") drawCharts();
+}
+document.querySelectorAll(".bottomNav button").forEach(b=>b.onclick=()=>openPanel(b.dataset.nav));
+
+
+
+function restSecondsFor(name){
+  const n=name.toLowerCase();
+  if(n.includes("top single")) return 240;
+  if(n.includes("back-off") || n.includes("bench press") || n.includes("back squat") || n.includes("squat volume")) return 180;
+  if(n.includes("pause") || n.includes("overhead press") || n.includes("weighted pull-up") || n.includes("t-bar row") || n.includes("rdl")) return 150;
+  if(n.includes("jump") || n.includes("explosive") || n.includes("medicine ball")) return 120;
+  if(n.includes("carry")) return 90;
+  return 75;
+}
+function fmtTime(sec){sec=Math.max(0,sec);const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+let timerRemain=0,timerInt=null;
+window.startRestTimer=function(sec,label){
+  timerRemain=sec;
+  timerLabel.textContent=label+" 휴식";
+  timerTime.textContent=fmtTime(timerRemain);
+  timerDock.classList.add("show");
+  if(timerInt)clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    timerRemain--;
+    timerTime.textContent=fmtTime(timerRemain);
+    if(timerRemain<=0){
+      clearInterval(timerInt);timerInt=null;
+      if(navigator.vibrate)navigator.vibrate([150,80,150]);
+      timerLabel.textContent="다음 세트 시작";
+    }
+  },1000);
+}
+window.adjustTimer=function(v){timerRemain=Math.max(0,timerRemain+v);timerTime.textContent=fmtTime(timerRemain)}
+window.stopTimer=function(){if(timerInt)clearInterval(timerInt);timerInt=null;timerDock.classList.remove("show")}
 
 function prescription(name,base){
- const w=+settings.week,s=weekSpecs[w];
+ const w=activeWeek(),s=weekSpecs[w];
  if(name==="Threshold / Interval") return s.runMon;
  if(name==="Bench Top Single") return s.benchTop+" @ RPE 7.5~8.5";
  if(name==="Bench Back-off") return s.benchBack;
@@ -183,36 +369,81 @@ function prescription(name,base){
  return base;
 }
 function amText(d){
- const w=+settings.week,s=weekSpecs[w];
+ const w=activeWeek(),s=weekSpecs[w];
  if(d==="Mon") return s.runMon;
  if(d==="Fri") return s.runFri;
  return basePlan[d].am;
 }
 
+
 function renderToday(){
- document.getElementById("wk").textContent=settings.week;
- document.getElementById("wkProg").style.width=(settings.week/6*100)+"%";
- let pill=document.getElementById("readyPill"); pill.textContent=readiness.status; pill.className="pill "+(readiness.status==="GREEN"?"green":readiness.status==="YELLOW"?"yellow":"red");
- document.getElementById("dayTitle").textContent=ko[viewDay]+" · Week "+settings.week;
- let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=settings.week+"_"+viewDay;
- let html=`<div class="exercise"><b>AM</b><div>${amText(viewDay)}</div></div>`;
+ const w=activeWeek();
+ document.getElementById("wk").textContent=w;
+ let pill=document.getElementById("readyPill");
+ pill.textContent=readiness.status;
+ pill.className="pill "+(readiness.status==="GREEN"?"green":readiness.status==="YELLOW"?"yellow":"red");
+
+ document.getElementById("dayTitle").textContent=ko[viewDay]+" · Week "+w;
+ let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=w+"_"+viewDay;
+ let html=`<div class="sessionCard">
+   <div class="sessionHead"><div><span class="sessionBadge amBadge">AM</span></div><div class="small">${amText(viewDay)}</div></div>
+ </div>`;
+
  const items=basePlan[viewDay].items;
+ let firstUndone = items.findIndex((_,i)=>!checks[key+"_"+i]);
  items.forEach((x,i)=>{
    let p=prescription(x[0],x[1]);
    if(readiness.status==="YELLOW" && !/Top Single|Back-off/.test(x[0])) p+=" · 볼륨 20% 감량";
    if(readiness.status==="RED") p=/Bench|Squat/.test(x[0]) ? p+" · 10~15% 감량 권장" : "생략 또는 회복 세션";
-   const id=key+"_"+i, checked=checks[id]?"checked":"";
-   html+=`<div class="exercise"><div class="exrow"><input class="check" type="checkbox" data-id="${id}" ${checked}><div><b>${x[0]}</b><div>${p}</div><div class="small">목적: ${x[2]}</div></div></div></div>`;
+
+   const id=key+"_"+i, done=!!checks[id];
+   const rest=restSecondsFor(x[0]);
+   const cls="exerciseCard "+(done?"doneEx ":"")+(i===firstUndone?"activeEx":"");
+   html+=`<div class="${cls}" data-ex="${id}">
+     <div class="exerciseTop">
+       <input class="check" type="checkbox" data-id="${id}" ${done?"checked":""}>
+       <div style="flex:1">
+         <div class="exerciseName">${x[0]}</div>
+         <div class="prescription">${p}</div>
+         <div class="metaRow">
+           <span class="metaChip">${x[2]}</span>
+           <span class="metaChip restChip">휴식 ${Math.round(rest/60*10)/10}분</span>
+         </div>
+         <div class="actionRow">
+           <button class="timerBtn" onclick="startRestTimer(${rest}, '${x[0].replace(/'/g,"")}')">⏱ 휴식 시작</button>
+           <button class="completeBtn ${done?"done":""}" onclick="toggleExercise('${id}')">${done?"✓ 완료됨":"세트 완료"}</button>
+         </div>
+       </div>
+     </div>
+   </div>`;
  });
- if(items.length===0) html+=`<div class="exercise"><b>PM</b><div>완전 휴식</div></div>`;
+
+ if(items.length===0){
+   html+=`<div class="sessionCard"><div class="sessionHead"><span class="sessionBadge pmBadge">PM</span></div><div>완전 휴식</div></div>`;
+ }
  document.getElementById("workout").innerHTML=html;
- document.querySelectorAll(".check").forEach(c=>c.onchange=()=>{checks[c.dataset.id]=c.checked;localStorage.setItem("ha2_checks",JSON.stringify(checks));updateDone();});
- updateDone(); updateAdvice();
+
+ document.querySelectorAll(".check").forEach(c=>c.onchange=()=>{
+   checks[c.dataset.id]=c.checked;
+   localStorage.setItem("ha2_checks",JSON.stringify(checks));
+   renderToday();
+ });
+ updateDone();updateAdvice();
 }
+window.toggleExercise=function(id){
+  let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}");
+  checks[id]=!checks[id];
+  localStorage.setItem("ha2_checks",JSON.stringify(checks));
+  renderToday();
+}
+
 function updateDone(){
- let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=settings.week+"_"+viewDay, n=basePlan[viewDay].items.length;
+ let checks=JSON.parse(localStorage.getItem("ha2_checks")||"{}"), key=activeWeek()+"_"+viewDay, n=basePlan[viewDay].items.length;
  let done=0;for(let i=0;i<n;i++)if(checks[key+"_"+i])done++;
- let pct=n?Math.round(done/n*100):100;document.getElementById("donePct").textContent=pct;document.getElementById("doneBar").style.width=pct+"%";
+ let pct=n?Math.round(done/n*100):100;
+ document.getElementById("doneCircle").textContent=pct+"%";
+ document.getElementById("doneBar").style.width=pct+"%";
+ document.getElementById("doneCircle").style.borderColor=pct===100?"#34d399":pct>=50?"#60a5fa":"#fbbf24";
 }
 document.getElementById("prevDay").onclick=()=>{viewDay=days[(days.indexOf(viewDay)+6)%7];renderToday()}
 document.getElementById("nextDay").onclick=()=>{viewDay=days[(days.indexOf(viewDay)+1)%7];renderToday()}
@@ -227,25 +458,41 @@ function updateAdvice(){
  document.getElementById("autoAdvice").innerHTML=`Bench: ${adv(b,true)}<br>Squat: ${adv(s,false)}`;
 }
 document.getElementById("date").value=new Date().toISOString().slice(0,10);
+function paceToSeconds(v){
+  if(typeof v!=="string") return +v||0;
+  const s=v.trim();
+  if(s.includes(":")){
+    const p=s.split(":");
+    return (+p[0]||0)*60+(+p[1]||0);
+  }
+  return +s||0;
+}
+function secondsToPace(v){
+  v=+v||0;if(!v)return "";
+  const m=Math.floor(v/60),s=Math.round(v%60);
+  return m+":"+String(s).padStart(2,"0");
+}
 document.getElementById("save").onclick=()=>{
- let L=logs();L.unshift({type:type.value,date:date.value,load:+load.value||0,sets:+sets.value||0,reps:+reps.value||0,rpe:+rpe.value||0,note:note.value});
- localStorage.setItem("ha2_logs",JSON.stringify(L.slice(0,300)));renderLogs();updateAdvice();
+ let L=logs();
+ let repVal=type.value==="Running" ? paceToSeconds(reps.value) : (+reps.value||0);
+ L.unshift({type:type.value,date:date.value,load:+load.value||0,sets:+sets.value||0,reps:repVal,rpe:+rpe.value||0,note:note.value});
+ localStorage.setItem("ha2_logs",JSON.stringify(L.slice(0,300)));renderLogs();updateAdvice();drawCharts();
 };
 document.getElementById("clear").onclick=()=>{if(confirm("모든 운동 기록을 삭제할까요?")){localStorage.removeItem("ha2_logs");renderLogs();updateAdvice();drawCharts();}};
 function renderLogs(){
  const L=logs(); if(!L.length){document.getElementById("logs").innerHTML='<div class="small">기록 없음</div>';return}
  let h="<table><tr><th>날짜</th><th>종목</th><th>중량/거리</th><th>세트</th><th>반복</th><th>RPE</th><th>e1RM</th></tr>";
- L.slice(0,30).forEach(x=>{let e=(x.type==="Bench Press"||x.type==="Back Squat")&&x.reps? (x.load*(1+x.reps/30)).toFixed(1):"";h+=`<tr><td>${x.date}</td><td>${x.type}</td><td>${x.load}</td><td>${x.sets||""}</td><td>${x.reps||""}</td><td>${x.rpe||""}</td><td>${e}</td></tr>`});h+="</table>";document.getElementById("logs").innerHTML=h;
+ L.slice(0,30).forEach(x=>{let e=(x.type==="Bench Press"||x.type==="Back Squat")&&x.reps? (x.load*(1+x.reps/30)).toFixed(1):"";let repDisp=x.type==="Running"?secondsToPace(x.reps):x.reps||"";h+=`<tr><td>${x.date}</td><td>${x.type}</td><td>${x.load}</td><td>${x.sets||""}</td><td>${repDisp}</td><td>${x.rpe||""}</td><td>${e}</td></tr>`});h+="</table>";document.getElementById("logs").innerHTML=h;
 }
 document.getElementById("calc").onclick=()=>{
  let sl=+sleep.value,sq=+sleepq.value,f=+fatigue.value,lf=+legf.value,so=+sore.value,p=+pain.value;
  let st="GREEN",m="계획된 훈련 진행";
  if(p>=5||f>=8||lf>=8||sl<4.5){st="RED";m="Hard run 취소. Heavy lower-body는 10~15% 감량 또는 회복 세션. 보조운동 대부분 생략."}
  else if(p>=3||f>=5||lf>=5||so>=6||sl<6||sq<=5){st="YELLOW";m="메인리프트 우선 유지. 보조운동 20~30% 감량. Hard run은 Easy로 전환 가능."}
- readiness={status:st,message:m};localStorage.setItem("ha2_ready",JSON.stringify(readiness));readyText.innerHTML=`<span class="pill ${st==="GREEN"?"green":st==="YELLOW"?"yellow":"red"}">${st}</span><p>${m}</p>`;renderToday();
+ readiness={status:st,message:m};localStorage.setItem("ha2_ready",JSON.stringify(readiness));let score=Math.max(0,Math.min(100,100-(f*5+lf*5+so*3+p*8)+(sl>=7?10:0)+(sq>=7?5:0)));readyText.innerHTML=`<div class="row"><div class="readinessScore" style="border-color:${st==="GREEN"?"#34d399":st==="YELLOW"?"#fbbf24":"#fb7185"}">${Math.round(score)}</div><div><span class="pill ${st==="GREEN"?"green":st==="YELLOW"?"yellow":"red"}">${st}</span><p style="margin:8px 0 0">${m}</p></div></div>`;renderToday();
 }
-function loadSettings(){bench.value=settings.bench;squat.value=settings.squat;tenk.value=settings.tenk;week.value=settings.week}
-document.getElementById("saveSettings").onclick=()=>{settings={bench:+bench.value,squat:+squat.value,tenk:+tenk.value,week:+week.value};localStorage.setItem("ha2_settings",JSON.stringify(settings));renderToday();alert("저장됨")}
+function loadSettings(){bench.value=settings.bench;squat.value=settings.squat;tenk.value=settings.tenk;week.value=settings.week;startDate.value=settings.startDate||new Date().toISOString().slice(0,10);autoWeek.value=String(settings.autoWeek!==false)}
+document.getElementById("saveSettings").onclick=()=>{settings={bench:+bench.value,squat:+squat.value,tenk:+tenk.value,week:+week.value,startDate:startDate.value,autoWeek:autoWeek.value==="true"};localStorage.setItem("ha2_settings",JSON.stringify(settings));renderToday();alert("저장됨")}
 
 function lineChart(canvas,series){
  const c=canvas,ctx=c.getContext("2d"),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);ctx.strokeStyle="#31435f";ctx.lineWidth=1;
@@ -263,16 +510,42 @@ function drawCharts(){
  const weekly={};L.filter(x=>x.type==="Running").forEach(x=>{let d=new Date(x.date),m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));let k=m.toISOString().slice(0,10);weekly[k]=(weekly[k]||0)+(+x.load||0)});
  lineChart(document.getElementById("runChart"),Object.entries(weekly).slice(-12).map(([label,v])=>({label,v})));
 }
+window.quickLog=function(t){
+  openPanel('log');
+  type.value=t;
+  date.value=new Date().toISOString().slice(0,10);
+  load.value="";sets.value="";reps.value="";rpe.value="";note.value="";
+  setTimeout(()=>load.focus(),100);
+}
 loadSettings();renderToday();renderLogs();
 </script>
-
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
 </script>
+
+<div id="timerDock" class="timerDock">
+  <div class="row space">
+    <div>
+      <div class="small" id="timerLabel">휴식 타이머</div>
+      <div id="timerTime" class="timerTime">03:00</div>
+    </div>
+    <div class="timerActions">
+      <button class="secondary" onclick="adjustTimer(-30)">-30</button>
+      <button class="secondary" onclick="adjustTimer(30)">+30</button>
+      <button class="danger" onclick="stopTimer()">종료</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottomNav">
+  <button data-nav="today" class="active"><span class="ico">🏋️</span>오늘</button>
+  <button data-nav="log"><span class="ico">✍️</span>기록</button>
+  <button data-nav="charts"><span class="ico">📈</span>그래프</button>
+  <button data-nav="readiness"><span class="ico">⚡</span>피로도</button>
+  <button data-nav="settings"><span class="ico">⚙️</span>설정</button>
+</nav>
 
 </body>
 </html>
