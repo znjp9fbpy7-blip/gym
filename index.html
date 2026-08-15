@@ -104,6 +104,111 @@ textarea{min-height:80px}
   .metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}
   .formGrid{grid-template-columns:1fr}
 }
+
+/* V8 enhancements */
+.calendarGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calCell{aspect-ratio:1;border-radius:10px;background:#151b23;border:1px solid #222b37;display:grid;place-items:center;font-size:11px;color:#7f8b9c}
+.calCell.done{background:rgba(199,255,74,.17);color:#e7ffae;border-color:rgba(199,255,74,.25)}
+.calCell.run{box-shadow:inset 0 -3px 0 #78a8ff}
+.calCell.strength{box-shadow:inset 0 -3px 0 #c7ff4a}
+.prBanner{background:linear-gradient(135deg,rgba(199,255,74,.18),rgba(110,231,168,.08));border:1px solid rgba(199,255,74,.24);border-radius:18px;padding:14px;margin-bottom:12px}
+.prBanner b{font-size:19px}
+.reportGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.reportStat{background:#0d1117;border:1px solid #242d38;border-radius:14px;padding:12px}
+.reportStat span{font-size:11px;color:#8995a6}.reportStat b{display:block;font-size:20px;margin-top:5px}
+.exerciseSwap{margin-top:8px;display:flex;gap:7px}
+.exerciseSwap select{flex:1;padding:9px}
+.dragHint{font-size:10px;color:#6f7c8e;margin-top:4px}
+.bodyMetricRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bodyMetric{background:#0d1117;border:1px solid #242d38;border-radius:14px;padding:11px}
+.bodyMetric b{display:block;font-size:18px}.bodyMetric span{font-size:10px;color:#8c98a9}
+.streak{display:flex;align-items:center;gap:9px}.streakIcon{font-size:28px}.streakText b{font-size:20px}.streakText span{display:block;color:#8f9aac;font-size:11px}
+.quickActions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.quickActions button{background:#151b23;color:#dce3ed;border:1px solid #252e3a;border-radius:13px;padding:11px 6px;font-weight:850;font-size:11px}
+.badgeRow{display:flex;gap:7px;overflow:auto;padding-bottom:3px}
+.badgeCard{min-width:112px;background:#0d1117;border:1px solid #252e3a;border-radius:15px;padding:11px}
+.badgeCard b{display:block;margin-top:5px}.badgeCard span{font-size:10px;color:#8f9aac}
+.runSession{background:linear-gradient(135deg,rgba(120,168,255,.13),rgba(110,231,231,.07));border:1px solid rgba(120,168,255,.22);border-radius:18px;padding:14px;margin-bottom:9px}
+.runLarge{font-size:28px;font-weight:950}
+.runLaps{display:grid;gap:7px;margin-top:10px}.runLap{display:flex;justify-content:space-between;background:#0e141c;border:1px solid #253142;border-radius:12px;padding:10px}
+.volumeBar{height:8px;background:#202733;border-radius:999px;overflow:hidden;margin-top:7px}.volumeBar i{display:block;height:100%;background:linear-gradient(90deg,#78a8ff,#6ee7a8)}
+.editorRow{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center;background:#0e141c;border:1px solid #242d39;border-radius:13px;padding:9px;margin-bottom:7px}
+.editorHandle{color:#596678;font-size:18px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.67);z-index:100;display:none;align-items:flex-end}
+.modal.show{display:flex}.sheet{width:100%;max-height:88vh;overflow:auto;background:#10151c;border-radius:24px 24px 0 0;padding:18px 14px 36px;border-top:1px solid #2b3542}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#c7ff4a;color:#0b0f14;font-weight:950;padding:11px 14px;border-radius:999px;z-index:200;display:none}.toast.show{display:block}
+
+
+/* V9 */
+.coachCard{background:linear-gradient(135deg,rgba(199,255,74,.12),rgba(120,168,255,.07));border:1px solid rgba(199,255,74,.2);border-radius:18px;padding:14px}
+.coachDecision{font-size:22px;font-weight:950;margin-top:6px}
+.coachReasons{margin-top:8px;display:grid;gap:6px}.coachReason{font-size:11px;color:#cdd6e2;background:#0d1219;border:1px solid #252f3a;border-radius:10px;padding:8px}
+.librarySearch{display:grid;grid-template-columns:1fr auto;gap:8px}
+.libraryItem{display:flex;gap:10px;align-items:center;background:#0e141b;border:1px solid #252f3a;border-radius:14px;padding:10px;margin-top:8px}
+.libraryItem img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.libraryMain{flex:1}.libraryMain b{display:block}.libraryMain span{font-size:10px;color:#8b98aa}
+.fatigueBudget{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.fatigueBox{background:#0d1219;border:1px solid #252f3a;border-radius:13px;padding:10px;text-align:center}
+.fatigueBox b{font-size:18px}.fatigueBox span{display:block;font-size:9px;color:#8793a4;margin-top:4px}
+.timeWarning{background:rgba(255,180,94,.1);border:1px solid rgba(255,180,94,.22);color:#ffd39b;border-radius:13px;padding:10px;margin-bottom:9px}
+.updateBanner{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;width:min(92%,600px);background:#c7ff4a;color:#0a0d12;border-radius:16px;padding:11px 13px;font-weight:900;z-index:80;display:none;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.updateBanner.show{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plateCalcGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plateResult{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.templateCard{background:#0d1219;border:1px solid #252f3a;border-radius:14px;padding:11px;margin-top:8px}
+.templateCard b{display:block}.templateCard span{font-size:10px;color:#8995a6}
+.csvBtn{background:#17202c;color:#dbe5ef;border:1px solid #2b3542;border-radius:12px;padding:11px;font-weight:850}
+
+
+/* V10 Heart Rate Rest Coach */
+.hrCard{background:linear-gradient(135deg,rgba(255,107,125,.12),rgba(120,168,255,.06));border:1px solid rgba(255,107,125,.22);border-radius:18px;padding:14px}
+.hrTop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hrBpm{font-size:42px;font-weight:950;letter-spacing:-.05em}.hrBpm span{font-size:14px;color:#9aa6b6;font-weight:800}
+.hrPulse{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,107,125,.12);font-size:25px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hrZones{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.hrZone{background:#0d1219;border:1px solid #252f3a;border-radius:12px;padding:9px;text-align:center}.hrZone b{display:block}.hrZone span{font-size:9px;color:#8592a4}
+.hrAdvice{margin-top:10px;background:#0d1219;border:1px solid #27313e;border-radius:13px;padding:11px}
+.hrAdvice strong{font-size:18px}
+.hrControls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hrInputRow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.recoveryMeter{height:10px;background:#222a35;border-radius:999px;overflow:hidden;margin-top:8px}.recoveryMeter i{display:block;height:100%;background:linear-gradient(90deg,#ff6b7d,#ffb45e,#c7ff4a)}
+.watchStatus{display:flex;gap:8px;align-items:center;font-size:11px;color:#9aa6b7;margin-top:8px}.watchDot{width:8px;height:8px;border-radius:50%;background:#596678}.watchDot.connected{background:#6ee7a8}
+
+
+/* V11 Performance Coach */
+.athleteScore{background:linear-gradient(135deg,rgba(199,255,74,.14),rgba(120,168,255,.08));border:1px solid rgba(199,255,74,.22);border-radius:20px;padding:15px}
+.scoreMain{display:flex;align-items:center;gap:14px}
+.scoreCircle{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#c7ff4a 0 78%,#25303d 78% 100%);position:relative}
+.scoreCircle:after{content:"";position:absolute;width:72px;height:72px;border-radius:50%;background:#10151c}
+.scoreCircle b{position:relative;z-index:1;font-size:28px}
+.scoreBreakdown{flex:1;display:grid;gap:7px}
+.scoreRow{display:grid;grid-template-columns:82px 1fr 32px;gap:8px;align-items:center;font-size:11px}
+.scoreTrack{height:7px;background:#212a35;border-radius:999px;overflow:hidden}.scoreTrack i{display:block;height:100%;background:linear-gradient(90deg,#78a8ff,#c7ff4a)}
+.healthGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.healthMetric{background:#0d1219;border:1px solid #252f3a;border-radius:14px;padding:11px;text-align:center}
+.healthMetric span{display:block;font-size:9px;color:#8491a3}.healthMetric b{font-size:19px}
+.autoAdjust{background:rgba(255,180,94,.08);border:1px solid rgba(255,180,94,.22);border-radius:16px;padding:12px;margin-top:9px}
+.interference{background:rgba(255,107,125,.08);border:1px solid rgba(255,107,125,.2);border-radius:15px;padding:12px;margin-top:9px}
+.interference.ok{background:rgba(110,231,168,.07);border-color:rgba(110,231,168,.18)}
+.deloadBanner{background:linear-gradient(135deg,rgba(120,168,255,.14),rgba(110,231,231,.06));border:1px solid rgba(120,168,255,.22);border-radius:16px;padding:12px;margin-top:9px}
+.healthStatus{display:flex;align-items:center;gap:8px;font-size:11px;color:#8f9bad}.healthDot{width:8px;height:8px;border-radius:50%;background:#5c6878}.healthDot.connected{background:#6ee7a8}
+.watchAction{background:#111923;border:1px solid #283340;border-radius:15px;padding:12px;margin-top:9px}
+.watchAction b{display:block}.watchAction span{font-size:10px;color:#8f9bad}
+
+
+/* V12 Exercise Rotation Engine */
+.rotationCard{background:linear-gradient(135deg,rgba(120,168,255,.11),rgba(199,255,74,.06));border:1px solid rgba(120,168,255,.20);border-radius:17px;padding:13px;margin-bottom:10px}
+.rotationHead{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.rotationHead b{font-size:17px}
+.rotationReason{font-size:11px;color:#9da9b9;margin-top:5px}
+.rotationOptions{display:grid;gap:7px;margin-top:10px}
+.rotationOption{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#0e141c;border:1px solid #26303c;border-radius:13px;padding:10px}
+.rotationOption b{display:block}.rotationOption span{font-size:10px;color:#8c99aa}
+.patternBadge{font-size:9px;font-weight:900;color:#dfff91;background:rgba(199,255,74,.09);padding:5px 7px;border-radius:999px}
+.rotationSettings{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.noveltyMeter{height:9px;background:#222b36;border-radius:999px;overflow:hidden;margin-top:7px}.noveltyMeter i{display:block;height:100%;background:linear-gradient(90deg,#ffb45e,#78a8ff,#c7ff4a)}
+.swapChoice{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#0d131b;border:1px solid #252f3b;border-radius:12px;padding:9px;margin-top:7px}
+
 </style>
 </head>
 <body>
@@ -130,10 +235,39 @@ textarea{min-height:80px}
       <div class="metric"><div class="label">THIS WEEK RUN</div><div class="value" id="runMetric">0 km</div><div class="delta">25–40km 장기 목표</div></div>
     </div>
 
-    <div class="sectionHead"><h2>오늘 컨디션</h2><button class="linkBtn" onclick="openPage('settings')">입력</button></div>
+    
+<div class="sectionHead"><h2>최근 성과</h2></div>
+<div class="badgeRow" id="badgeRow"></div>
+<div class="sectionHead"><h2>오늘 컨디션</h2><button class="linkBtn" onclick="openPage('settings')">입력</button></div>
     <div class="card"><div class="readinessRow"><div class="ring"><strong id="readinessScore">82</strong></div><div class="readinessText"><b id="readinessLabel">훈련 가능</b><div class="small" id="readinessMsg">메인 리프트는 계획대로 진행하고 보조운동은 컨디션에 따라 조절하세요.</div></div></div></div>
 
-    <div class="sectionHead"><h2>오늘 세션</h2><button class="linkBtn" onclick="openPage('workout')">전체보기</button></div>
+    
+
+<div class="sectionHead"><h2>심박 회복</h2><button class="linkBtn" onclick="openPage('heartrate')">열기</button></div>
+<div class="card">
+  <div class="readinessRow">
+    <div style="font-size:28px">♥</div>
+    <div style="flex:1"><b id="homeHrText">심박 데이터 없음</b><div class="small" id="homeHrSub">세트 후 심박을 입력하면 휴식시간을 조정합니다.</div></div>
+    <span class="chip" id="homeHrChip">HR</span>
+  </div>
+</div>
+<div class="sectionHead"><h2>빠른 메뉴</h2></div>
+<div class="quickActions">
+  <button onclick="openPage('performance')">퍼포먼스<br>코치</button>
+  <button onclick="openPage('report')">주간<br>리포트</button>
+  <button onclick="openPage('rotation')">운동<br>로테이션</button>
+  <button onclick="openPage('library')">운동<br>검색</button>
+</div>
+<div class="quickActions" style="margin-top:7px">
+  <button onclick="openPage('body')">신체<br>회복</button>
+  <button onclick="openPage('heartrate')">심박<br>휴식</button>
+  <button onclick="openPage('templates')">세션<br>템플릿</button>
+  <button onclick="openPage('settings')">설정</button>
+</div>
+<div class="card" style="margin-top:12px">
+  <div class="streak"><div class="streakIcon">🔥</div><div class="streakText"><b id="streakValue">0일</b><span>최근 운동 스트릭</span></div></div>
+</div>
+<div class="sectionHead"><h2>오늘 세션</h2><button class="linkBtn" onclick="openPage('workout')">전체보기</button></div>
     <div id="homeSession" class="sessionList"></div>
   </section>
 
@@ -143,7 +277,7 @@ textarea{min-height:80px}
       <div class="eyebrow">AM SESSION</div>
       <div id="amSession" style="font-weight:900;margin-top:5px"></div>
     </div>
-    <div id="workoutList" class="sessionList"></div>
+    <div id="runWorkoutSpecial"></div><div id="workoutList" class="sessionList"></div>
     <button class="primary" style="width:100%;margin-top:6px" onclick="saveWorkout()">오늘 운동 저장</button>
   </section>
 
@@ -168,7 +302,187 @@ textarea{min-height:80px}
     <div id="programList"></div>
   </section>
 
-  <section id="settings" class="page">
+  
+<section id="report" class="page">
+  <div class="sectionHead"><h2>주간 리포트</h2><span class="chip lime">자동 요약</span></div>
+  <div id="prArea"></div>
+  <div class="card">
+    <div class="eyebrow">THIS WEEK</div>
+    <div class="reportGrid" style="margin-top:10px">
+      <div class="reportStat"><span>총 세션</span><b id="reportSessions">0</b></div>
+      <div class="reportStat"><span>총 볼륨</span><b id="reportVolume">0kg</b></div>
+      <div class="reportStat"><span>러닝 거리</span><b id="reportRun">0km</b></div>
+      <div class="reportStat"><span>평균 RPE</span><b id="reportRpe">-</b></div>
+    </div>
+  </div>
+  <div class="card"><div class="eyebrow">COACH SUMMARY</div><div id="coachSummary" style="font-weight:800;margin-top:8px;line-height:1.6"></div></div>
+  <div class="card"><div class="eyebrow">CALENDAR</div><div id="calendarGrid" class="calendarGrid" style="margin-top:10px"></div></div>
+</section>
+
+<section id="editor" class="page">
+  <div class="sectionHead"><h2>루틴 편집</h2><button class="linkBtn" onclick="saveEditedRoutine()">저장</button></div>
+  <div class="card"><div class="small">순서 변경, 운동 교체, 삭제가 가능합니다. 현재는 간단 편집 모드이며 다음 업데이트에서 드래그 정렬을 강화할 수 있습니다.</div></div>
+  <div id="routineEditor"></div>
+</section>
+
+<section id="body" class="page">
+  <div class="sectionHead"><h2>신체 & 회복</h2></div>
+  <div class="card">
+    <div class="bodyMetricRow">
+      <div class="bodyMetric"><span>체중</span><b id="bodyWeightMetric">-</b></div>
+      <div class="bodyMetric"><span>수면</span><b id="sleepMetric">-</b></div>
+      <div class="bodyMetric"><span>Readiness</span><b id="bodyReadyMetric">-</b></div>
+    </div>
+    <div class="formGrid" style="margin-top:12px">
+      <div><label>체중 kg</label><input id="bodyWeightInput" type="number" step=".1"></div>
+      <div><label>메모</label><input id="bodyNoteInput" type="text" placeholder="컨디션, 통증 등"></div>
+    </div>
+    <button class="primary" style="width:100%;margin-top:10px" onclick="saveBodyMetric()">오늘 기록 저장</button>
+  </div>
+  <div class="card"><div class="eyebrow">RECENT BODY LOG</div><div id="bodyLogList" style="margin-top:8px"></div></div>
+</section>
+
+<section id="coach" class="page">
+  <div class="sectionHead"><h2>코칭 엔진</h2><span class="chip lime">최근 3회 기반</span></div>
+  <div id="coachEngine"></div>
+  <div class="card">
+    <div class="eyebrow">WEEKLY FATIGUE BUDGET</div>
+    <div id="fatigueBudget" class="fatigueBudget" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section id="library" class="page">
+  <div class="sectionHead"><h2>운동 라이브러리</h2><span class="small">검색 · 대체운동</span></div>
+  <div class="card">
+    <div class="librarySearch"><input id="libraryQuery" placeholder="벤치, 로우, 스쿼트..." oninput="renderLibrary()"><button class="secondary" onclick="libraryQuery.value='';renderLibrary()">초기화</button></div>
+    <div id="libraryList"></div>
+  </div>
+</section>
+
+<section id="tools" class="page">
+  <div class="sectionHead"><h2>도구</h2></div>
+  <div class="card">
+    <div class="eyebrow">PLATE CALCULATOR</div>
+    <div class="plateCalcGrid" style="margin-top:10px">
+      <div><label>목표 중량 kg</label><input id="plateTarget" type="number" step=".5" value="100"></div>
+      <div><label>바 무게 kg</label><input id="plateBar" type="number" step=".5" value="20"></div>
+    </div>
+    <button class="primary" style="width:100%;margin-top:9px" onclick="calcPlates()">플레이트 계산</button>
+    <div id="plateResult" class="plateResult"></div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">DATA EXPORT</div>
+    <div class="heroActions"><button class="csvBtn" onclick="exportCSV()">CSV 내보내기</button><button class="csvBtn" onclick="exportBackup()">JSON 백업</button></div>
+  </div>
+</section>
+
+<section id="templates" class="page">
+  <div class="sectionHead"><h2>세션 템플릿</h2><button class="linkBtn" onclick="saveCurrentTemplate()">현재 세션 저장</button></div>
+  <div id="templateList"></div>
+</section>
+
+<section id="heartrate" class="page">
+  <div class="sectionHead"><h2>심박 기반 휴식 코치</h2><span class="chip lime">HR Rest Coach</span></div>
+  <div class="hrCard">
+    <div class="hrTop">
+      <div><div class="eyebrow">LIVE HEART RATE</div><div class="hrBpm"><span id="liveHr">--</span> <span>BPM</span></div></div>
+      <div class="hrPulse">♥</div>
+    </div>
+    <div class="watchStatus"><i id="watchDot" class="watchDot"></i><span id="watchStatusText">웹 버전: 수동 입력 / 네이티브 브리지 대기</span></div>
+    <div class="hrInputRow">
+      <input id="manualHr" type="number" min="40" max="220" placeholder="현재 심박수 입력">
+      <button class="secondary" onclick="setManualHeartRate()">적용</button>
+    </div>
+    <div class="hrZones">
+      <div class="hrZone"><b id="restHrTarget">--</b><span>휴식 목표 BPM</span></div>
+      <div class="hrZone"><b id="hrDrop">--</b><span>세트 후 감소</span></div>
+      <div class="hrZone"><b id="hrRecovery">--</b><span>회복률</span></div>
+      <div class="hrZone"><b id="hrRestSecs">--</b><span>권장 휴식 sec</span></div>
+    </div>
+    <div class="recoveryMeter"><i id="recoveryBar" style="width:0%"></i></div>
+    <div class="hrAdvice"><div class="small">현재 판단</div><strong id="hrAdviceText">심박 입력을 기다리는 중</strong><div id="hrAdviceSub" class="small" style="margin-top:5px"></div></div>
+    <div class="hrControls">
+      <button class="primary" onclick="markSetEnd()">세트 종료 심박 저장</button>
+      <button class="secondary" onclick="resetHrRecovery()">회복 측정 초기화</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="eyebrow">REST LOGIC</div>
+    <div class="small" style="margin-top:8px;line-height:1.6">
+      메인 스트렝스 세트는 심박만으로 너무 빨리 재시작하지 않습니다. 기본 최소 휴식시간을 보장한 뒤,
+      세트 종료 심박 대비 회복 정도와 목표 심박을 함께 봅니다.
+    </div>
+    <div class="formGrid" style="margin-top:10px">
+      <div><label>기준 안정 심박 BPM</label><input id="baselineHr" type="number" value="70"></div>
+      <div><label>현재 운동 최소 휴식(초)</label><input id="minRestHr" type="number" value="180"></div>
+      <div><label>회복 목표 증가분</label><input id="targetAboveBase" type="number" value="25"></div>
+      <div><label>최대 휴식(초)</label><input id="maxRestHr" type="number" value="300"></div>
+    </div>
+  </div>
+</section>
+
+<section id="performance" class="page">
+  <div class="sectionHead"><h2>Performance Coach</h2><span class="chip lime">V11</span></div>
+
+  <div class="athleteScore">
+    <div class="eyebrow">HYBRID ATHLETE SCORE</div>
+    <div class="scoreMain" style="margin-top:10px">
+      <div class="scoreCircle"><b id="athleteScoreValue">78</b></div>
+      <div class="scoreBreakdown">
+        <div class="scoreRow"><span>Strength</span><div class="scoreTrack"><i id="scoreStrengthBar" style="width:78%"></i></div><b id="scoreStrength">78</b></div>
+        <div class="scoreRow"><span>Conditioning</span><div class="scoreTrack"><i id="scoreConditionBar" style="width:70%"></i></div><b id="scoreCondition">70</b></div>
+        <div class="scoreRow"><span>Recovery</span><div class="scoreTrack"><i id="scoreRecoveryBar" style="width:82%"></i></div><b id="scoreRecovery">82</b></div>
+        <div class="scoreRow"><span>Consistency</span><div class="scoreTrack"><i id="scoreConsistencyBar" style="width:75%"></i></div><b id="scoreConsistency">75</b></div>
+        <div class="scoreRow"><span>Power</span><div class="scoreTrack"><i id="scorePowerBar" style="width:72%"></i></div><b id="scorePower">72</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">HEALTHKIT READINESS</div>
+    <div class="healthStatus" style="margin-top:8px"><i id="healthDot" class="healthDot"></i><span id="healthStatusText">웹 모드: 수동/브리지 입력</span></div>
+    <div class="healthGrid" style="margin-top:10px">
+      <div class="healthMetric"><span>SLEEP</span><b id="healthSleep">--</b></div>
+      <div class="healthMetric"><span>HRV</span><b id="healthHrv">--</b></div>
+      <div class="healthMetric"><span>RESTING HR</span><b id="healthRhr">--</b></div>
+    </div>
+    <div class="formGrid" style="margin-top:10px">
+      <div><label>수면시간</label><input id="manualSleepHealth" type="number" step=".1" value="7"></div>
+      <div><label>HRV ms</label><input id="manualHrv" type="number" value="55"></div>
+      <div><label>안정시 심박</label><input id="manualRhr" type="number" value="62"></div>
+      <div><label>평소 HRV 기준</label><input id="baselineHrv" type="number" value="55"></div>
+    </div>
+    <button class="primary" style="width:100%;margin-top:9px" onclick="applyManualHealth()">Health readiness 반영</button>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">AUTO PROGRAM ADJUSTMENT</div>
+    <div id="autoAdjustBox"></div>
+    <div id="deloadBox"></div>
+    <div id="interferenceBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">APPLE WATCH CONTROL</div>
+    <div class="watchAction"><b>세트 완료 → iPhone 동기화</b><span>네이티브 Watch 앱에서 세트 완료 버튼을 누르면 웹앱의 현재 세트 완료 함수를 호출할 수 있도록 브리지를 준비했습니다.</span></div>
+    <div class="watchAction"><b>회복 완료 → 손목 진동</b><span>심박 회복 조건 + 최소 휴식시간을 충족하면 Watch 앱으로 READY 메시지를 보내 진동하도록 연결할 수 있습니다.</span></div>
+  </div>
+</section>
+
+<section id="rotation" class="page">
+  <div class="sectionHead"><h2>운동 로테이션</h2><span class="chip lime">Variation Engine</span></div>
+  <div class="card">
+    <div class="eyebrow">ROTATION POLICY</div>
+    <div class="rotationSettings" style="margin-top:10px">
+      <div><label>보조운동 교체 주기</label><select id="rotationWeeks"><option value="2">2주</option><option value="3" selected>3주</option><option value="4">4주</option></select></div>
+      <div><label>새로운 자극 비율</label><select id="rotationLevel"><option value="conservative">보수적</option><option value="balanced" selected>균형</option><option value="varied">다양하게</option></select></div>
+    </div>
+    <div class="small" style="margin-top:9px">Bench/Squat 같은 핵심 메인리프트는 기본적으로 유지하고, 보조운동·변형운동을 중심으로 로테이션합니다.</div>
+    <button class="primary" style="width:100%;margin-top:10px" onclick="generateRotation()">이번 블록 추천 생성</button>
+  </div>
+  <div id="rotationList"></div>
+</section>
+<section id="settings" class="page">
     <div class="sectionHead"><h2>설정 & 피로도</h2></div>
     <div class="card">
       <div class="eyebrow">DAILY READINESS</div>
@@ -199,7 +513,13 @@ textarea{min-height:80px}
   </section>
 </div>
 
-<div id="restBar" class="restBar">
+
+<div id="toast" class="toast">저장 완료</div>
+<div id="swapModal" class="modal" onclick="if(event.target===this)closeSwap()"><div class="sheet">
+  <div class="sectionHead"><h2>운동 교체</h2><button class="linkBtn" onclick="closeSwap()">닫기</button></div>
+  <div id="swapList"></div>
+</div></div>
+<div id="updateBanner" class="updateBanner"><span>새 버전이 있습니다.</span><button class="ghost" onclick="applyUpdate()">새로고침</button></div><div id="restBar" class="restBar">
   <div><div class="small" id="restLabel">휴식</div><div id="restTime" class="restTime">03:00</div></div>
   <div class="restActions"><button class="ghost" onclick="adjustRest(-30)">-30</button><button class="ghost" onclick="adjustRest(30)">+30</button><button class="ghost" onclick="stopRest()">종료</button></div>
 </div>
@@ -240,7 +560,7 @@ function openPage(name){
  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===name));
  document.querySelectorAll(".bottomNav button").forEach(x=>x.classList.toggle("active",x.dataset.page===name));
  if(name==="stats")renderStats();
- if(name==="history")renderHistory();
+ if(name==="history")renderHistory();if(name==="report")renderReport();if(name==="editor")renderRoutineEditor();if(name==="body")renderBody();if(name==="coach")renderCoach();if(name==="library")renderLibrary();if(name==="templates")renderTemplates();if(name==="heartrate")renderHeartRate();renderPerformance();if(name==="performance")renderPerformance();if(name==="rotation")renderRotation();
 }
 document.querySelectorAll(".bottomNav button").forEach(b=>b.onclick=()=>openPage(b.dataset.page));
 
@@ -269,17 +589,17 @@ function renderHome(){
  homeWeek.textContent=settings.week;homeTitle.textContent=ko[todayKey]+" 훈련";homeSub.textContent=plan[todayKey].am+" + "+(plan[todayKey].items.length?plan[todayKey].items[0][0]:"REST");
  homeImg.src=plan[todayKey].img;readyChip.textContent=readiness.status;readinessScore.textContent=readiness.score;readinessLabel.textContent=readiness.score>=80?"훈련 가능":readiness.score>=60?"볼륨 조절":"회복 우선";readinessMsg.textContent=readiness.msg;
  const b=logs.find(l=>l.type==="Bench"),s=logs.find(l=>l.type==="Squat");benchMetric.textContent=b&&b.e1rm?b.e1rm.toFixed(1):settings.bench.toFixed(1);squatMetric.textContent=s&&s.e1rm?s.e1rm.toFixed(1):settings.squat.toFixed(1);
- const now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));const weeklyRun=logs.filter(l=>l.type==="Running"&&new Date(l.date)>=monday).reduce((a,b)=>a+(+b.distance||0),0);runMetric.textContent=weeklyRun.toFixed(1)+" km";
- const mins=plan[todayKey].items.reduce((t,it)=>t+parseSets(it[1])[0]*(restSec(it[3])/60+1.2),0)+25;timeChip.textContent="약 "+Math.round(mins)+"분";
- homeSession.innerHTML=plan[todayKey].items.slice(0,3).map(it=>`<div class="exerciseCard"><div class="exerciseHeader"><img class="exImg" src="${imageFor(it[2])}"><div class="exMain"><div class="exName">${it[0]}</div><div class="exPrescription">${it[1]}</div><div class="exPrevious">${prevFor(it[0])}</div></div><span class="exBadge">${it[3]}</span></div></div>`).join("") || '<div class="card"><b>완전 휴식</b><div class="small">걷기와 가벼운 mobility만.</div></div>';
+ streakValue.textContent=computeStreak()+"일";renderBadges();const now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));const weeklyRun=logs.filter(l=>l.type==="Running"&&new Date(l.date)>=monday).reduce((a,b)=>a+(+b.distance||0),0);runMetric.textContent=weeklyRun.toFixed(1)+" km";
+ const mins=plan[todayKey].items.reduce((t,it)=>t+parseSets(it[1])[0]*(restSec(it[3])/60+1.2),0)+25;timeChip.textContent="약 "+Math.round(mins)+"분";const cut=volumeCutSuggestion();if(cut&&cut.length){homeSub.textContent+=" · 90분 초과 예상: "+cut.slice(0,2).join(", ")+" 감량 후보";}
+ homeSession.innerHTML=plan[todayKey].items.slice(0,3).map(it=>`<div class="exerciseCard"><div class="exerciseHeader"><img class="exImg" src="${imageFor(it[2])}"><div class="exMain"><div class="exName">${displayName(todayKey,idx,it[0])}</div><div class="exPrescription">${it[1]}</div><div class="exPrevious">${prevFor(it[0])}</div></div><span class="exBadge">${it[3]}</span></div></div>`).join("") || '<div class="card"><b>완전 휴식</b><div class="small">걷기와 가벼운 mobility만.</div></div>';
 }
 
 function renderWorkout(){
- ensureSession();const key=settings.week+"_"+todayKey;workoutTitle.textContent=ko[todayKey]+" · Week "+settings.week;amSession.textContent=plan[todayKey].am;
+ ensureSession();const key=settings.week+"_"+todayKey;workoutTitle.textContent=ko[todayKey]+" · Week "+settings.week;amSession.textContent=plan[todayKey].am;renderRunSpecial();
  workoutList.innerHTML=plan[todayKey].items.map((it,idx)=>{
   const row=session[key][idx], [sets,reps]=parseSets(it[1]);
   let setRows=row.rows.map((r,i)=>`<div class="setGrid"><div class="setNum">${i+1}</div><input type="number" step=".5" value="${r.kg}" onchange="updateRow(${idx},${i},'kg',this.value)"><input type="number" value="${r.reps}" onchange="updateRow(${idx},${i},'reps',this.value)"><input type="number" step=".5" placeholder="RPE" value="${r.rpe}" onchange="updateRow(${idx},${i},'rpe',this.value)"><button class="doneBtn ${r.done?'done':''}" onclick="toggleDone(${idx},${i})">${r.done?'✓':'완료'}</button></div>`).join("");
-  return `<div class="exerciseCard"><div class="exerciseHeader"><img class="exImg" src="${imageFor(it[2])}"><div class="exMain"><div class="exName">${it[0]}</div><div class="exPrescription">${it[1]}</div><div class="exPrevious">이전 · ${prevFor(it[0])}</div></div><span class="exBadge">휴식 ${it[3]}</span></div><div class="setGrid head"><div>SET</div><div>KG</div><div>REPS</div><div>RPE</div><div></div></div>${setRows}</div>`
+  return `<div class="exerciseCard"><div class="exerciseHeader"><img class="exImg" src="${imageFor(it[2])}"><div class="exMain"><div class="exName">${displayName(todayKey,idx,it[0])}</div><div class="exPrescription">${it[1]}</div><div class="exPrevious">이전 · ${prevFor(it[0])}</div><div class="dragHint">${rotationSuggestionText(todayKey,idx,it[0])}</div></div><span class="exBadge">휴식 ${it[3]}</span></div><div class="setGrid head"><div>SET</div><div>KG</div><div>REPS</div><div>RPE</div><div></div></div>${setRows}</div>`
  }).join("") || '<div class="card"><b>오늘은 휴식일입니다.</b></div>';
 }
 function updateRow(idx,i,f,v){const key=settings.week+"_"+todayKey;session[key][idx].rows[i][f]=v;localStorage.setItem("v7_session",JSON.stringify(session))}
@@ -315,11 +635,489 @@ function calculateReadiness(){
 }
 function saveSettings(){settings={bench:+bench1rm.value,squat:+squat1rm.value,tenk:+tenk.value,week:+weekInput.value};localStorage.setItem("v7_settings",JSON.stringify(settings));renderHome();renderWorkout();alert("저장했습니다.")}
 function loadSettings(){bench1rm.value=settings.bench;squat1rm.value=settings.squat;tenk.value=settings.tenk;weekInput.value=settings.week}
-function exportBackup(){const data={settings,readiness,logs,session};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hybrid-coach-v7-backup.json";a.click()}
-function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);settings=d.settings||settings;readiness=d.readiness||readiness;logs=d.logs||logs;session=d.session||session;localStorage.setItem("v7_settings",JSON.stringify(settings));localStorage.setItem("v7_ready",JSON.stringify(readiness));localStorage.setItem("v7_logs",JSON.stringify(logs));localStorage.setItem("v7_session",JSON.stringify(session));location.reload()}catch{alert("백업 파일 오류")}};r.readAsText(f)}
+function exportBackup(){const data={settings,readiness,logs,session,routineOverrides,bodyLogs,hrState,healthState,rotationState};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hybrid-coach-v7-backup.json";a.click()}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);settings=d.settings||settings;readiness=d.readiness||readiness;logs=d.logs||logs;session=d.session||session;routineOverrides=d.routineOverrides||routineOverrides;bodyLogs=d.bodyLogs||bodyLogs;hrState=d.hrState||hrState;healthState=d.healthState||healthState;rotationState=d.rotationState||rotationState;localStorage.setItem("v7_settings",JSON.stringify(settings));localStorage.setItem("v7_ready",JSON.stringify(readiness));localStorage.setItem("v7_logs",JSON.stringify(logs));localStorage.setItem("v7_session",JSON.stringify(session));localStorage.setItem("v8_routineOverrides",JSON.stringify(routineOverrides));localStorage.setItem("v8_bodyLogs",JSON.stringify(bodyLogs));localStorage.setItem("v10_hrState",JSON.stringify(hrState));localStorage.setItem("v11_healthState",JSON.stringify(healthState));localStorage.setItem("v12_rotationState",JSON.stringify(rotationState));location.reload()}catch{alert("백업 파일 오류")}};r.readAsText(f)}
 
-loadSettings();renderHome();renderWorkout();renderProgram();renderHistory();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+
+
+
+let healthState=JSON.parse(localStorage.getItem("v11_healthState")||'{"sleep":0,"hrv":0,"rhr":0,"baselineHrv":55,"connected":false}');
+
+window.updateHealthMetrics=function(payload){
+  if(!payload)return;
+  healthState.sleep=+payload.sleepHours||healthState.sleep||0;
+  healthState.hrv=+payload.hrv||healthState.hrv||0;
+  healthState.rhr=+payload.restingHR||healthState.rhr||0;
+  healthState.baselineHrv=+payload.baselineHrv||healthState.baselineHrv||55;
+  healthState.connected=true;
+  localStorage.setItem("v11_healthState",JSON.stringify(healthState));
+  renderPerformance();
+}
+
+window.watchSetCompleted=function(){
+  try{
+    const key=settings.week+"_"+todayKey;
+    ensureSession();
+    const items=plan[todayKey].items;
+    for(let i=0;i<items.length;i++){
+      const rows=session[key][i].rows;
+      const idx=rows.findIndex(r=>!r.done);
+      if(idx>=0){
+        rows[idx].done=true;
+        localStorage.setItem("v7_session",JSON.stringify(session));
+        startRest(restSec(items[i][3]),displayName(todayKey,i,items[i][0]));
+        renderWorkout();
+        return {exercise:i,set:idx};
+      }
+    }
+  }catch(e){}
+  return null;
+}
+
+function applyManualHealth(){
+  healthState={
+    sleep:+manualSleepHealth.value||0,
+    hrv:+manualHrv.value||0,
+    rhr:+manualRhr.value||0,
+    baselineHrv:+baselineHrv.value||55,
+    connected:false
+  };
+  localStorage.setItem("v11_healthState",JSON.stringify(healthState));
+  renderPerformance();
+  showToast("Health readiness 반영");
+}
+
+function healthRecoveryScore(){
+  let score=70;
+  const s=healthState.sleep||7;
+  if(s>=8)score+=12; else if(s>=7)score+=7; else if(s<6)score-=15;
+  const h=healthState.hrv||healthState.baselineHrv||55;
+  const base=healthState.baselineHrv||55;
+  const ratio=base? h/base : 1;
+  if(ratio>=1.08)score+=10; else if(ratio<0.85)score-=15; else if(ratio<0.95)score-=7;
+  const r=healthState.rhr||62;
+  if(r<=60)score+=5; else if(r>=72)score-=10;
+  score=(score+(readiness.score||75))/2;
+  return Math.max(0,Math.min(100,Math.round(score)));
+}
+
+function recentTrend(type){
+  const xs=logs.filter(l=>l.type===type&&l.e1rm).slice(0,3);
+  if(xs.length<2)return 0;
+  return xs[0].e1rm-xs[xs.length-1].e1rm;
+}
+function recentAvgRpe(type){
+  const xs=logs.filter(l=>l.type===type&&l.rpe).slice(0,3);
+  if(!xs.length)return 8;
+  return xs.reduce((a,b)=>a+(+b.rpe||0),0)/xs.length;
+}
+function shouldDeload(){
+  const rec=healthRecoveryScore();
+  const bTrend=recentTrend("Bench"),sTrend=recentTrend("Squat");
+  const bR=recentAvgRpe("Bench"),sR=recentAvgRpe("Squat");
+  let signals=0,reasons=[];
+  if(rec<60){signals++;reasons.push("회복점수 낮음")}
+  if(bTrend<-2||sTrend<-3){signals++;reasons.push("e1RM 하락")}
+  if(bR>=9||sR>=9){signals++;reasons.push("최근 RPE 상승")}
+  if(readiness.score<60){signals++;reasons.push("일일 readiness 저하")}
+  return {yes:signals>=2,reasons}
+}
+function autoAdjustment(){
+  const rec=healthRecoveryScore();
+  let volume=0,intensity=0,text="계획대로 진행";
+  if(rec<50||readiness.score<50){volume=-40;intensity=-10;text="회복 우선: 볼륨 크게 감량"}
+  else if(rec<65||readiness.score<65){volume=-25;intensity=-5;text="볼륨 감량 권장"}
+  else if(rec>85&&readiness.score>80){volume=0;intensity=0;text="정상 진행 / 메인 증량 가능"}
+  return {volume,intensity,text}
+}
+function interferenceWarning(){
+  const d=todayKey;
+  const highLeg = d==="Wed"||d==="Sat";
+  const runHard = /Threshold|Interval|Long/.test(plan[d].am);
+  if(highLeg&&runHard)return {bad:true,text:"하체 고강도와 고강도 러닝이 같은 날에 겹칩니다. 둘 중 하나를 낮추는 것을 권장합니다."};
+  if(d==="Fri")return {bad:true,text:"Long Run 다음날 Leg B가 있어 하체 피로가 누적될 수 있습니다. 금요일 러닝을 Easy 강도로 유지하세요."};
+  return {bad:false,text:"현재 웨이트·러닝 간섭 위험은 낮습니다."}
+}
+function athleteScores(){
+  const body=bodyLogs?.[0]?.weight||80;
+  const b=logs.find(l=>l.type==="Bench"&&l.e1rm)?.e1rm||settings.bench;
+  const s=logs.find(l=>l.type==="Squat"&&l.e1rm)?.e1rm||settings.squat;
+  const strength=Math.max(0,Math.min(100,Math.round(((b/body)/1.5*45)+((s/body)/2.0*55))));
+  const conditioning=Math.max(0,Math.min(100,Math.round(100-((settings.tenk-45)*2.5))));
+  const recovery=healthRecoveryScore();
+  const consistency=Math.max(0,Math.min(100,computeStreak()*6+55));
+  const power=Math.max(45,Math.min(100,Math.round((strength*.6)+(recovery*.2)+20)));
+  const total=Math.round(strength*.30+conditioning*.25+recovery*.20+consistency*.15+power*.10);
+  return {strength,conditioning,recovery,consistency,power,total}
+}
+function renderPerformance(){
+  const hs=healthState;
+  if(typeof healthSleep!=="undefined"){
+    healthSleep.textContent=hs.sleep?hs.sleep.toFixed(1)+"h":"--";
+    healthHrv.textContent=hs.hrv?Math.round(hs.hrv)+"ms":"--";
+    healthRhr.textContent=hs.rhr?Math.round(hs.rhr):"--";
+    healthDot.classList.toggle("connected",hs.connected);
+    healthStatusText.textContent=hs.connected?"HealthKit bridge connected":"웹 모드: 수동/브리지 입력";
+  }
+  const sc=athleteScores();
+  athleteScoreValue.textContent=sc.total;
+  [["Strength","strength"],["Condition","conditioning"],["Recovery","recovery"],["Consistency","consistency"],["Power","power"]].forEach(([id,key])=>{
+    const v=sc[key], el=document.getElementById("score"+id), bar=document.getElementById("score"+id+"Bar");
+    if(el)el.textContent=v;if(bar)bar.style.width=v+"%";
+  });
+  document.querySelector(".scoreCircle").style.background=`conic-gradient(#c7ff4a 0 ${sc.total}%,#25303d ${sc.total}% 100%)`;
+  const adj=autoAdjustment();
+  autoAdjustBox.innerHTML=`<div class="autoAdjust"><b>${adj.text}</b><div class="small" style="margin-top:5px">권장 볼륨 ${adj.volume}% · 권장 강도 ${adj.intensity}%</div></div>`;
+  const dl=shouldDeload();
+  deloadBox.innerHTML=dl.yes?`<div class="deloadBanner"><b>Deload 권장</b><div class="small" style="margin-top:5px">${dl.reasons.join(" · ")} · 다음 1주 볼륨 35–50% 감량을 고려하세요.</div></div>`:`<div class="deloadBanner"><b>Deload 필요 낮음</b><div class="small" style="margin-top:5px">최근 데이터상 강제 deload 신호가 충분하지 않습니다.</div></div>`;
+  const iw=interferenceWarning();
+  interferenceBox.innerHTML=`<div class="interference ${iw.bad?"":"ok"}"><b>${iw.bad?"웨이트 × 러닝 간섭 주의":"간섭 위험 낮음"}</b><div class="small" style="margin-top:5px">${iw.text}</div></div>`;
+}
+
+let hrState=JSON.parse(localStorage.getItem("v10_hrState")||'{"live":0,"setEnd":0,"setEndAt":0,"connected":false}');
+function currentMinRest(){
+ const item=plan[todayKey].items?.[0];if(!item)return 120;
+ return restSec(item[3]);
+}
+function setManualHeartRate(){
+ const v=+manualHr.value||0;if(v<40||v>220)return alert("심박수 범위를 확인해줘.");
+ hrState.live=v;hrState.connected=false;localStorage.setItem("v10_hrState",JSON.stringify(hrState));renderHeartRate()
+}
+window.updateLiveHeartRate=function(bpm){
+ bpm=+bpm||0;if(!bpm)return;
+ hrState.live=bpm;hrState.connected=true;localStorage.setItem("v10_hrState",JSON.stringify(hrState));renderHeartRate()
+}
+function markSetEnd(){
+ if(!hrState.live)return alert("현재 심박을 먼저 입력해줘.");
+ hrState.setEnd=hrState.live;hrState.setEndAt=Date.now();localStorage.setItem("v10_hrState",JSON.stringify(hrState));renderHeartRate()
+}
+function resetHrRecovery(){hrState.setEnd=0;hrState.setEndAt=0;localStorage.setItem("v10_hrState",JSON.stringify(hrState));renderHeartRate()}
+function hrRestDecision(){
+ const live=+hrState.live||0,end=+hrState.setEnd||0,base=+(baselineHr?.value||70),minR=+(minRestHr?.value||currentMinRest()),maxR=+(maxRestHr?.value||300),above=+(targetAboveBase?.value||25);
+ const target=base+above;
+ if(!live)return {target,drop:0,recovery:0,secs:minR,text:"심박 입력 대기",sub:"Apple Watch 연동 전에는 수동으로 현재 심박을 입력할 수 있습니다."};
+ if(!end)return {target,drop:0,recovery:0,secs:minR,text:"세트 종료 심박을 저장하세요",sub:"세트를 끝낸 직후 버튼을 눌러 회복 측정을 시작합니다."};
+ const elapsed=Math.max(0,Math.round((Date.now()-hrState.setEndAt)/1000));
+ const drop=Math.max(0,end-live);
+ const recovery=end>base?Math.max(0,Math.min(100,(drop/(end-base))*100)):100;
+ let extra=0;
+ if(live>target+25)extra=120;else if(live>target+15)extra=90;else if(live>target+8)extra=60;else if(live>target)extra=30;
+ let recommended=Math.min(maxR,Math.max(minR,elapsed+extra));
+ let ready=elapsed>=minR && live<=target && recovery>=55;
+ return {target,drop,recovery,secs:recommended,text:ready?"다음 세트 준비 가능":"조금 더 회복",sub:ready?`심박 ${live} BPM · 최소휴식 충족 · 회복률 ${Math.round(recovery)}%`:`현재 ${live} BPM. 목표 ${target} BPM 이하 또는 최소휴식 ${minR}초를 기다리세요.`,elapsed}
+}
+function renderHeartRate(){
+ const d=hrRestDecision();
+ if(typeof liveHr!=="undefined"){liveHr.textContent=hrState.live||"--";restHrTarget.textContent=d.target||"--";hrDrop.textContent=d.drop?d.drop+"↓":"--";hrRecovery.textContent=d.recovery?Math.round(d.recovery)+"%":"--";hrRestSecs.textContent=d.secs||"--";recoveryBar.style.width=Math.min(100,d.recovery||0)+"%";hrAdviceText.textContent=d.text;hrAdviceSub.textContent=d.sub;watchDot.classList.toggle("connected",hrState.connected);watchStatusText.textContent=hrState.connected?"Apple Watch / HealthKit bridge connected":"웹 버전: 수동 입력 / 네이티브 브리지 대기";}
+ if(typeof homeHrText!=="undefined"){homeHrText.textContent=hrState.live?`${hrState.live} BPM · ${d.text}`:"심박 데이터 없음";homeHrSub.textContent=hrState.live?d.sub:"세트 후 심박을 입력하면 휴식시간을 조정합니다.";homeHrChip.textContent=hrState.live?(d.text.includes("가능")?"READY":"RECOVER"):"HR";}
+}
+setInterval(()=>{if(hrState.setEnd)renderHeartRate()},1000);
+
+
+const rotationCatalog={
+ "Bench Press":[
+   {name:"Pause Bench",pattern:"Horizontal Press",focus:"바닥구간·정지근력",novelty:45},
+   {name:"Spoto Press",pattern:"Horizontal Press",focus:"가슴 위 컨트롤·긴장 유지",novelty:65},
+   {name:"Close-Grip Bench",pattern:"Horizontal Press",focus:"삼두·락아웃",novelty:55},
+   {name:"DB Bench Press",pattern:"Horizontal Press",focus:"안정성·가동범위",novelty:75}
+ ],
+ "Bench Back-off":[
+   {name:"Tempo Bench",pattern:"Horizontal Press",focus:"컨트롤·기술",novelty:65},
+   {name:"Pause Bench",pattern:"Horizontal Press",focus:"정지근력",novelty:50},
+   {name:"Close-Grip Bench",pattern:"Horizontal Press",focus:"삼두",novelty:55}
+ ],
+ "Pause Bench":[
+   {name:"Spoto Press",pattern:"Horizontal Press",focus:"긴장 유지",novelty:65},
+   {name:"Tempo Bench",pattern:"Horizontal Press",focus:"편심 컨트롤",novelty:70},
+   {name:"Pin Press",pattern:"Horizontal Press",focus:"특정 구간 근력",novelty:80}
+ ],
+ "Overhead Press":[
+   {name:"DB Shoulder Press",pattern:"Vertical Press",focus:"안정성·좌우 밸런스",novelty:60},
+   {name:"Landmine Press",pattern:"Vertical/Diagonal Press",focus:"견갑 움직임",novelty:75},
+   {name:"Arnold Press",pattern:"Vertical Press",focus:"가동범위·삼각근",novelty:80}
+ ],
+ "Incline DB Press":[
+   {name:"Incline Machine Press",pattern:"Incline Press",focus:"안정된 과부하",novelty:45},
+   {name:"Low-Incline Barbell Press",pattern:"Incline Press",focus:"상부가슴·힘",novelty:55},
+   {name:"Weighted Push-up",pattern:"Horizontal Press",focus:"견갑 자유도·코어",novelty:75}
+ ],
+ "Weighted Pull-up":[
+   {name:"Neutral-Grip Pull-up",pattern:"Vertical Pull",focus:"팔꿈치 부담 감소",novelty:45},
+   {name:"Chin-up",pattern:"Vertical Pull",focus:"이두·광배",novelty:55},
+   {name:"Heavy Lat Pulldown",pattern:"Vertical Pull",focus:"안정된 과부하",novelty:50}
+ ],
+ "T-Bar Row":[
+   {name:"Chest Supported Row",pattern:"Horizontal Pull",focus:"허리 피로 감소",novelty:45},
+   {name:"Seal Row",pattern:"Horizontal Pull",focus:"순수 등 수축",novelty:70},
+   {name:"One-Arm Cable Row",pattern:"Horizontal Pull",focus:"좌우 균형·가동범위",novelty:75}
+ ],
+ "Back Squat Back-off":[
+   {name:"Pause Squat",pattern:"Squat",focus:"바닥구간·브레이싱",novelty:50},
+   {name:"Tempo Squat",pattern:"Squat",focus:"자세·편심 컨트롤",novelty:65},
+   {name:"High-Bar Squat",pattern:"Squat",focus:"대퇴사두·상체 수직",novelty:55}
+ ],
+ "Pause Squat":[
+   {name:"Front Squat",pattern:"Squat",focus:"대퇴사두·상체",novelty:75},
+   {name:"Pin Squat",pattern:"Squat",focus:"정지 지점 근력",novelty:80},
+   {name:"Tempo Squat",pattern:"Squat",focus:"컨트롤",novelty:65}
+ ],
+ "Romanian Deadlift":[
+   {name:"Stiff-Leg Deadlift",pattern:"Hinge",focus:"햄스트링 길이 자극",novelty:60},
+   {name:"Good Morning",pattern:"Hinge",focus:"후면사슬·브레이싱",novelty:80},
+   {name:"45° Back Extension",pattern:"Hinge",focus:"낮은 시스템 피로",novelty:70}
+ ],
+ "Bulgarian Split Squat":[
+   {name:"Walking Lunge",pattern:"Single-Leg Squat",focus:"보행·근지구력",novelty:65},
+   {name:"Front-Foot Elevated Split Squat",pattern:"Single-Leg Squat",focus:"가동범위",novelty:75},
+   {name:"Step-up",pattern:"Single-Leg Squat",focus:"단측 파워·안정성",novelty:70}
+ ],
+ "Hip Thrust":[
+   {name:"Glute Bridge",pattern:"Hip Extension",focus:"둔근·낮은 피로",novelty:45},
+   {name:"Cable Pull-through",pattern:"Hinge",focus:"둔근·연속 긴장",novelty:70},
+   {name:"Single-Leg Hip Thrust",pattern:"Hip Extension",focus:"좌우 균형",novelty:75}
+ ],
+ "Pull-up":[
+   {name:"Neutral-Grip Pull-up",pattern:"Vertical Pull",focus:"팔꿈치 친화",novelty:40},
+   {name:"Chin-up",pattern:"Vertical Pull",focus:"이두·광배",novelty:55},
+   {name:"Lat Pulldown",pattern:"Vertical Pull",focus:"볼륨 확보",novelty:45}
+ ],
+ "Barbell Row":[
+   {name:"Pendlay Row",pattern:"Horizontal Pull",focus:"폭발적 당김",novelty:65},
+   {name:"Chest Supported Row",pattern:"Horizontal Pull",focus:"허리 부담 감소",novelty:45},
+   {name:"Meadows Row",pattern:"Horizontal Pull",focus:"단측 광배·상부등",novelty:80}
+ ]
+};
+
+let rotationState=JSON.parse(localStorage.getItem("v12_rotationState")||'{"block":1,"choices":{},"history":{}}');
+
+function stableMainLift(name){
+  return /Top Single|Back Squat Top Single|Bench Top Single/.test(name);
+}
+function choiceScore(opt, level){
+  const target = level==="conservative"?45:level==="varied"?75:60;
+  return 100-Math.abs(opt.novelty-target);
+}
+function lastUsedFor(base){
+  return rotationState.history[base]||[];
+}
+function rotationCandidates(base, level){
+  const opts=(rotationCatalog[base]||[]).slice();
+  const used=lastUsedFor(base);
+  return opts.map(x=>{
+    let score=choiceScore(x,level);
+    if(used.includes(x.name)) score-=35;
+    return {...x,score};
+  }).sort((a,b)=>b.score-a.score);
+}
+function allProgramExercises(){
+  let arr=[];
+  Object.entries(plan).forEach(([day,p])=>p.items.forEach((it,idx)=>arr.push({day,idx,name:it[0],type:it[2],prescription:it[1]})));
+  return arr;
+}
+function generateRotation(){
+  const level=rotationLevel.value;
+  const weeks=+rotationWeeks.value||3;localStorage.setItem("v12_rotationWeeks",weeks);
+  let results=[];
+  allProgramExercises().forEach(ex=>{
+    if(stableMainLift(ex.name))return;
+    const c=rotationCandidates(ex.name,level);
+    if(c.length)results.push({...ex,weeks,candidates:c.slice(0,3)});
+  });
+  rotationState.pending=results;
+  localStorage.setItem("v12_rotationState",JSON.stringify(rotationState));
+  renderRotation();
+}
+function applyRotation(day,idx,base,name){
+  routineOverrides[day+"_"+idx]={name};
+  if(!rotationState.history[base])rotationState.history[base]=[];
+  rotationState.history[base].unshift(name);
+  rotationState.history[base]=rotationState.history[base].slice(0,4);
+  rotationState.choices[day+"_"+idx]={base,name,block:rotationState.block,date:new Date().toISOString().slice(0,10)};
+  localStorage.setItem("v8_routineOverrides",JSON.stringify(routineOverrides));
+  localStorage.setItem("v12_rotationState",JSON.stringify(rotationState));
+  renderRotation();renderWorkout();showToast("로테이션 적용");
+}
+function keepExercise(day,idx,base){
+  delete routineOverrides[day+"_"+idx];
+  rotationState.choices[day+"_"+idx]={base,name:base,block:rotationState.block,date:new Date().toISOString().slice(0,10)};
+  localStorage.setItem("v8_routineOverrides",JSON.stringify(routineOverrides));
+  localStorage.setItem("v12_rotationState",JSON.stringify(rotationState));
+  renderRotation();renderWorkout();showToast("기존 운동 유지");
+}
+function nextRotationBlock(){
+  rotationState.block=(rotationState.block||1)+1;
+  rotationState.pending=null;
+  localStorage.setItem("v12_rotationState",JSON.stringify(rotationState));
+  generateRotation();showToast("새 로테이션 블록 생성");
+}
+function renderRotation(){
+  if(!rotationState.pending)generateRotation();
+  const results=rotationState.pending||[];
+  rotationList.innerHTML=`<div class="card"><div class="eyebrow">BLOCK ${rotationState.block||1}</div><div class="small" style="margin-top:6px">추천 운동은 같은 움직임 패턴을 유지하면서 자극·도구·안정성 요구를 바꿉니다.</div><button class="secondary" style="width:100%;margin-top:9px" onclick="nextRotationBlock()">다음 블록 추천 새로 생성</button></div>`+
+  results.map(ex=>{
+    const current=displayName(ex.day,ex.idx,ex.name);
+    const currentNovelty=rotationState.choices[ex.day+"_"+ex.idx]?.name===current?65:30;
+    return `<div class="rotationCard">
+      <div class="rotationHead"><div><b>${current}</b><div class="rotationReason">${ko[ex.day]} · 원래 운동 ${ex.name}</div></div><span class="patternBadge">${ex.type}</span></div>
+      <div class="noveltyMeter"><i style="width:${currentNovelty}%"></i></div>
+      <div class="rotationOptions">
+        ${ex.candidates.map(c=>`<div class="rotationOption"><div><b>${c.name}</b><span>${c.pattern} · ${c.focus} · 변화도 ${c.novelty}%</span></div><button class="ghost" onclick="applyRotation('${ex.day}',${ex.idx},'${ex.name.replace(/'/g,"\\'")}','${c.name.replace(/'/g,"\\'")}')">전환</button></div>`).join("")}
+        <div class="rotationOption"><div><b>${ex.name}</b><span>현재 패턴 유지</span></div><button class="ghost" onclick="keepExercise('${ex.day}',${ex.idx},'${ex.name.replace(/'/g,"\\'")}')">유지</button></div>
+      </div>
+    </div>`
+  }).join("");
+}
+
+function shouldSuggestRotation(day,idx,base){
+  if(stableMainLift(base))return false;
+  const choice=rotationState.choices[day+"_"+idx];
+  if(!choice)return true;
+  const started=new Date(choice.date);
+  const weeks=+localStorage.getItem("v12_rotationWeeks")||3;
+  return (Date.now()-started.getTime()) >= weeks*7*86400000;
+}
+function rotationSuggestionText(day,idx,base){
+  if(!shouldSuggestRotation(day,idx,base))return "";
+  const c=rotationCandidates(base,"balanced")[0];
+  return c?`로테이션 추천: ${c.name}`:"";
+}
+
+const exerciseLibrary=[
+{name:"Bench Press",type:"Bench",target:"가슴·삼두·전면삼각근",alt:["Pause Bench","Close-Grip Bench","DB Bench Press"]},
+{name:"Pause Bench",type:"Bench",target:"가슴 바닥구간·정지근력",alt:["Bench Press","Spoto Press"]},
+{name:"Back Squat",type:"Squat",target:"대퇴사두·둔근·코어",alt:["Pause Squat","Front Squat","Hack Squat"]},
+{name:"Romanian Deadlift",type:"Hinge",target:"햄스트링·둔근",alt:["Trap Bar Deadlift","Hip Thrust"]},
+{name:"Pull-up",type:"Pull",target:"광배·상완이두",alt:["Lat Pulldown","Assisted Pull-up"]},
+{name:"T-Bar Row",type:"Pull",target:"중부등·광배",alt:["Chest Supported Row","Cable Row"]},
+{name:"Bulgarian Split Squat",type:"Leg",target:"단측 하체·둔근",alt:["Walking Lunge","Step-up"]},
+{name:"Farmer Carry",type:"Carry",target:"그립·코어·컨디셔닝",alt:["Suitcase Carry","Sled Push"]},
+{name:"Broad Jump",type:"Power",target:"수평 폭발력",alt:["Box Jump","Jump Squat"]}
+];
+let templates=JSON.parse(localStorage.getItem("v9_templates")||"[]");
+
+function renderLibrary(){
+ const q=(libraryQuery?.value||"").toLowerCase();
+ const xs=exerciseLibrary.filter(x=>!q||x.name.toLowerCase().includes(q)||x.type.toLowerCase().includes(q)||x.target.includes(q));
+ libraryList.innerHTML=xs.map(x=>`<div class="libraryItem"><img src="${imageFor(x.type)}"><div class="libraryMain"><b>${x.name}</b><span>${x.type} · ${x.target}</span></div><button class="ghost" onclick="alert('대체: ${x.alt.join(" / ")}')">대체</button></div>`).join("")||'<div class="small" style="margin-top:10px">검색 결과 없음</div>'
+}
+function recentType(type){return logs.filter(l=>l.type===type).slice(0,3)}
+function coachDecision(type){
+ const xs=recentType(type);if(!xs.length)return {decision:"기록 필요",reasons:["최소 1회 기록 후 자동 코칭 시작"]};
+ const avgRpe=xs.filter(x=>x.rpe).reduce((a,b)=>a+(+b.rpe||0),0)/(xs.filter(x=>x.rpe).length||1);
+ const e=xs.filter(x=>x.e1rm).map(x=>x.e1rm);
+ let trend=e.length>=2?(e[0]-e[e.length-1]):0;
+ let d="유지";
+ if(avgRpe<=8&&trend>=0)d="증량";
+ else if(avgRpe>=9.2||trend<-2)d="감량";
+ return {decision:d,reasons:[`최근 평균 RPE ${avgRpe.toFixed(1)}`,`e1RM 변화 ${trend>=0?"+":""}${trend.toFixed(1)}kg`,`Readiness ${readiness.score}`]}
+}
+function renderCoach(){
+ const b=coachDecision("Bench"),s=coachDecision("Squat");
+ coachEngine.innerHTML=[["Bench",b],["Squat",s]].map(([n,x])=>`<div class="coachCard" style="margin-bottom:10px"><div class="eyebrow">${n.toUpperCase()}</div><div class="coachDecision">${x.decision}</div><div class="coachReasons">${x.reasons.map(r=>`<div class="coachReason">${r}</div>`).join("")}</div></div>`).join("");
+ const high=["Heavy Squat","Interval","Long Run","Plyo"],w=weeklyLogs();fatigueBudget.innerHTML=high.map((x,i)=>`<div class="fatigueBox"><b>${i===0?2:i===1?1:i===2?1:1}</b><span>${x}</span></div>`).join("")
+}
+function estimateTodayMinutes(){
+ const items=plan[todayKey].items;return Math.round(items.reduce((t,it)=>t+parseSets(it[1])[0]*(restSec(it[3])/60+1.1),0)+25)
+}
+function volumeCutSuggestion(){
+ const min=estimateTodayMinutes();if(min<=90)return null;
+ const items=plan[todayKey].items;let cut=[];for(let i=items.length-1;i>=0&&min-cut.length*8>90;i--){if(!["Bench","Squat"].includes(items[i][2]))cut.push(items[i][0])}return cut
+}
+function calcPlates(){
+ const total=+plateTarget.value||0,bar=+plateBar.value||20;let side=(total-bar)/2,plates=[25,20,15,10,5,2.5,1.25],out=[];if(side<0){plateResult.innerHTML="중량 확인";return}
+ plates.forEach(p=>{while(side>=p-.001){out.push(p);side-=p}});
+ plateResult.innerHTML=out.length?out.map(p=>`<span class="plate">${p}kg</span>`).join(""):'<span class="small">플레이트 없음</span>'
+}
+function exportCSV(){
+ const header=["date","name","type","kg","sets","reps","rpe","e1rm","distance","timeSec"];
+ const rows=[header.join(",")].concat(logs.map(l=>header.map(k=>JSON.stringify(l[k]??"")).join(",")));
+ const blob=new Blob([rows.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hybrid-coach-logs.csv";a.click()
+}
+function saveCurrentTemplate(){
+ const name=prompt("템플릿 이름","My "+ko[todayKey]+" Session");if(!name)return;
+ templates.unshift({name,day:todayKey,items:plan[todayKey].items});localStorage.setItem("v9_templates",JSON.stringify(templates));renderTemplates();showToast("템플릿 저장")
+}
+function renderTemplates(){templateList.innerHTML=templates.map((t,i)=>`<div class="templateCard"><b>${t.name}</b><span>${ko[t.day]} · ${t.items.length} exercises</span><div class="heroActions"><button class="ghost" onclick="alert('템플릿 적용 기능은 다음 버전에서 사용자 루틴 전체에 연결 가능')">적용</button><button class="ghost" onclick="templates.splice(${i},1);localStorage.setItem('v9_templates',JSON.stringify(templates));renderTemplates()">삭제</button></div></div>`).join("")||'<div class="card"><div class="small">저장된 템플릿 없음</div></div>'}
+
+const swapOptions={
+ "Bench":["Pause Bench","Close-Grip Bench","Incline Bench","DB Bench Press"],
+ "Squat":["Pause Squat","Front Squat","Hack Squat","Leg Press"],
+ "Pull":["Chest Supported Row","Cable Row","Lat Pulldown","Pull-up"],
+ "Push":["Machine Press","DB Shoulder Press","Push-up","Cable Fly"],
+ "Leg":["Leg Press","Walking Lunge","Step-up","Leg Extension"],
+ "Hinge":["RDL","Trap Bar Deadlift","Hip Thrust","Back Extension"],
+ "Carry":["Farmer Carry","Suitcase Carry","Sled Push"],
+ "Power":["Box Jump","Broad Jump","Medicine Ball Throw"]
+};
+let routineOverrides=JSON.parse(localStorage.getItem("v8_routineOverrides")||"{}");
+let bodyLogs=JSON.parse(localStorage.getItem("v8_bodyLogs")||"[]");
+
+function showToast(msg="저장 완료"){toast.textContent=msg;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1400)}
+function currentWeekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function weeklyLogs(){const m=currentWeekStart();return logs.filter(l=>new Date(l.date)>=m)}
+function computeStreak(){
+ const dates=[...new Set(logs.map(l=>l.date))].sort().reverse();let streak=0;let d=new Date();d.setHours(0,0,0,0);
+ for(let i=0;i<60;i++){const k=d.toISOString().slice(0,10);if(dates.includes(k))streak++;else if(i>0)break;d.setDate(d.getDate()-1)}
+ return streak
+}
+function detectPRs(){
+ let prs=[];["Bench","Squat"].forEach(t=>{
+   const xs=logs.filter(l=>l.type===t&&l.e1rm);if(xs.length){const best=Math.max(...xs.map(x=>x.e1rm));const latest=xs[0];if(latest.e1rm>=best)prs.push(`${t} e1RM ${best.toFixed(1)}kg`)}
+ });
+ const runBest=logs.filter(l=>l.type==="Running"&&l.distance>=5&&l.timeSec);if(runBest.length){let best=Math.min(...runBest.map(x=>x.timeSec/x.distance));prs.push(`러닝 평균페이스 ${Math.floor(best/60)}:${String(Math.round(best%60)).padStart(2,"0")}/km`)}
+ return prs.slice(0,3)
+}
+function renderBadges(){
+ const prs=detectPRs();let items=prs.length?prs:["첫 PR을 만들어보세요","주 4회 운동 달성","10km 기록 추적"];
+ badgeRow.innerHTML=items.map((x,i)=>`<div class="badgeCard"><span>${i===0?"🏆":"⚡"}</span><b>${x}</b><span>${i===0?"최근 최고기록":"진행 중"}</span></div>`).join("")
+}
+function renderReport(){
+ const w=weeklyLogs();const vol=w.reduce((a,l)=>a+(l.kg||0)*(l.reps||0)*(l.sets||0),0);const run=w.reduce((a,l)=>a+(l.distance||0),0);const rpes=w.filter(x=>x.rpe).map(x=>+x.rpe);const avg=rpes.length?rpes.reduce((a,b)=>a+b,0)/rpes.length:0;
+ reportSessions.textContent=new Set(w.map(x=>x.date)).size;reportVolume.textContent=Math.round(vol)+"kg";reportRun.textContent=run.toFixed(1)+"km";reportRpe.textContent=avg?avg.toFixed(1):"-";
+ const prs=detectPRs();prArea.innerHTML=prs.length?`<div class="prBanner"><b>🏆 이번 주 PR</b><div class="small" style="margin-top:5px">${prs.join(" · ")}</div></div>`:"";
+ coachSummary.textContent=avg>=9?"피로가 높은 주입니다. 다음 주에는 메인 강도는 유지하되 보조운동 볼륨을 줄이는 편이 좋습니다.":run>25&&vol>15000?"러닝과 웨이트 부하가 모두 높은 편입니다. 하체 고강도 세션 간 간격을 유지하세요.":"현재 부하는 관리 가능한 범위입니다. 메인 리프트 진행과 Easy Run 볼륨을 꾸준히 누적하세요.";
+ const today=new Date();const year=today.getFullYear(),month=today.getMonth();const first=new Date(year,month,1),last=new Date(year,month+1,0);let cells=[];
+ for(let i=0;i<first.getDay();i++)cells.push('<div></div>');
+ for(let d=1;d<=last.getDate();d++){const date=new Date(year,month,d).toISOString().slice(0,10);const ls=logs.filter(x=>x.date===date);let cls=ls.length?"done ":"";if(ls.some(x=>x.type==="Running"))cls+="run ";if(ls.some(x=>x.type==="Bench"||x.type==="Squat"))cls+="strength ";cells.push(`<div class="calCell ${cls}">${d}</div>`)}
+ calendarGrid.innerHTML=cells.join("")
+}
+function renderRoutineEditor(){
+ const d=todayKey;const items=plan[d].items;
+ routineEditor.innerHTML=items.map((it,i)=>`<div class="editorRow"><div class="editorHandle">≡</div><div><b>${routineOverrides[d+"_"+i]?.name||it[0]}</b><div class="small">${it[1]}</div></div><button class="ghost" onclick="openSwap('${d}',${i},'${it[2]}')">교체</button></div>`).join("")||'<div class="card">휴식일</div>'
+}
+function openSwap(day,idx,type){
+ const opts=swapOptions[type]||["대체 운동 없음"];swapModal.classList.add("show");swapList.innerHTML=opts.map(o=>`<button class="secondary" style="width:100%;margin-bottom:7px" onclick="applySwap('${day}',${idx},'${o}')">${o}</button>`).join("")
+}
+function closeSwap(){swapModal.classList.remove("show")}
+function applySwap(day,idx,name){routineOverrides[day+"_"+idx]={name};localStorage.setItem("v8_routineOverrides",JSON.stringify(routineOverrides));closeSwap();renderRoutineEditor();renderWorkout();showToast("운동 교체 완료")}
+function saveEditedRoutine(){localStorage.setItem("v8_routineOverrides",JSON.stringify(routineOverrides));showToast("루틴 저장 완료")}
+function displayName(day,idx,orig){return routineOverrides[day+"_"+idx]?.name||orig}
+
+function saveBodyMetric(){
+ const weight=+bodyWeightInput.value||0;bodyLogs.unshift({date:new Date().toISOString().slice(0,10),weight,note:bodyNoteInput.value,sleep:+sleep.value||0,readiness:readiness.score});localStorage.setItem("v8_bodyLogs",JSON.stringify(bodyLogs.slice(0,180)));renderBody();showToast()
+}
+function renderBody(){
+ const x=bodyLogs[0];bodyWeightMetric.textContent=x&&x.weight?x.weight.toFixed(1)+"kg":"-";sleepMetric.textContent=x&&x.sleep?x.sleep+"h":"-";bodyReadyMetric.textContent=readiness.score;
+ bodyLogList.innerHTML=bodyLogs.slice(0,12).map(x=>`<div class="historyItem"><div class="historyMain"><b>${x.date}</b><span>${x.note||"기록"}</span></div><div class="historyVal"><b>${x.weight?x.weight+"kg":"-"}</b><span>R ${x.readiness||"-"}</span></div></div>`).join("")||'<div class="small">아직 기록 없음</div>'
+}
+function renderRunSpecial(){
+ if(!/Run/.test(plan[todayKey].am)){runWorkoutSpecial.innerHTML="";return}
+ const am=plan[todayKey].am;runWorkoutSpecial.innerHTML=`<div class="runSession"><div class="eyebrow">RUN SESSION</div><div class="runLarge">${am.includes("Threshold")?"THRESHOLD":am.includes("Easy")?"EASY RUN":"RUN"}</div><div class="small">${am}</div><div class="volumeBar"><i style="width:45%"></i></div><div class="heroActions"><button class="secondary" onclick="logRunQuick()">러닝 기록</button><button class="secondary" onclick="openPage('program')">주간 계획</button></div></div>`
+}
+function logRunQuick(){
+ const dist=+prompt("거리 km","5")||0;const pace=prompt("평균 페이스 예: 5:30","5:30");const [m,s]=(pace||"0:0").split(":").map(Number);logs.unshift({date:new Date().toISOString().slice(0,10),name:"Running",type:"Running",distance:dist,timeSec:(m*60+s)*dist,rpe:+prompt("RPE","4")||4});localStorage.setItem("v7_logs",JSON.stringify(logs));renderHome();showToast("러닝 기록 저장")
+}
+
+loadSettings();renderHome();renderWorkout();renderProgram();renderHistory();renderBadges();renderBody();renderLibrary();renderTemplates();renderHeartRate();
+if("serviceWorker"in navigator)window.addEventListener("load",async()=>{
+ const reg=await navigator.serviceWorker.register("./sw.js").catch(()=>null);
+ if(reg){
+   reg.addEventListener("updatefound",()=>{const nw=reg.installing;if(nw)nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)updateBanner.classList.add("show")})});
+ }
+});
+function applyUpdate(){location.reload(true)}
+
 </script>
 </body>
 </html>

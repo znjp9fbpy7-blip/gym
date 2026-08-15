@@ -1,14 +1,17 @@
-# Hybrid Athlete Coach V7
+# Hybrid Athlete Coach V12
 
-Fleek / Gymwork에서 참고한 UX 패턴:
-- 오늘 운동이 바로 보이는 대시보드
-- 이전 기록 노출
-- 빠른 세트 입력
-- 자동 휴식 타이머
-- 성장 지표 / 차트
-- 프로그램 루틴 탐색
+추가:
+- Exercise Rotation / Variation Engine
+- 대체운동과 주기적 로테이션 추천을 분리
+- 2 / 3 / 4주 보조운동 교체 주기
+- conservative / balanced / varied 변화량
+- 동일 movement pattern 안에서 운동 추천
+- 최근 사용한 변형을 피해서 새로운 운동 우선 추천
+- 메인 Bench/Squat top single은 기본 유지
+- 운동 카드에서 로테이션 시점 자동 알림
+- 사용자가 전환 / 유지 직접 선택
+- 로테이션 기록 JSON 백업 포함
 
-디자인은 복제하지 않고 Hybrid Athlete 목표에 맞게 별도로 재설계했습니다.
-
-## GitHub 업데이트
-ZIP 내부 모든 파일을 기존 gym 저장소 root에 덮어쓰기 후 Commit.
+목표:
+동작 특이성은 유지하면서 동일 운동에만 지나치게 익숙해지는 것을 방지하고,
+보조운동의 자극·도구·안정성 요구를 블록 단위로 변화시킵니다.
